@@ -1009,9 +1009,15 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 <script>
 // ========== DATA ==========
 const ROUTINES = [
-  {id:'water_am',  cat:'morning', label:'起床後すぐ水を1杯',
-   why:'腎臓を動かし尿酸を尿として排出する最初のスイッチ。朝の血圧上昇も抑制。',
-   affects:{ua:18,bp:8}, skipRate:{ua:0.06,bp:0.3}, tags:['ua','bp']},
+  {id:'water_01',  cat:'diet', label:'① 起床後すぐ 水200ml',
+   why:'寝ている間に失われた水分を戻し、腎臓を動かして尿酸を尿として排出する最初のスイッチを入れる。',
+   affects:{ua:8,bp:4}, skipRate:{ua:0.025,bp:0.12}, tags:['ua','bp']},
+  {id:'water_02',  cat:'diet', label:'② 7時〜9時 水200ml',
+   why:'朝の活動前に水または麦茶を200ml。コーヒー・緑茶はカフェインがあるため水分カウントに含めない。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_03',  cat:'diet', label:'③ 9時〜11時 水200ml',
+   why:'午前中に尿を濃くしないための1杯。1時間半〜2時間おきに200mlずつ入れる感覚を作る。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
   {id:'bp_meas',   cat:'morning', label:'血圧・体重を毎朝測定',
    why:'異変の早期発見。測定習慣がないと悪化に気づかず手遅れになる。',
    affects:{bp:5,weight:5}, skipRate:{}, tags:['bp','weight']},
@@ -1021,6 +1027,22 @@ const ROUTINES = [
   {id:'veg_first', cat:'morning', label:'食事は野菜から（ベジファースト）',
    why:'食物繊維が先に胃に入ることで糖吸収が緩やかになり食後血糖スパイクを抑制。',
    affects:{hba1c:15,weight:8}, skipRate:{hba1c:0.015}, tags:['hba1c','weight']},
+  {id:'brain_breakfast_stack', cat:'morning', label:'朝食で脳サポート（玉ねぎ＋油＋B群）',
+   why:'生玉ねぎ、MCTまたはアマニ油、B群・ミネラル・Omega-3・ビタミンCを朝食で確認する。玉ねぎは薄切り後15分置き、水にさらさない。サプリは過量や服薬との重複を避け、Magteinなど追加成分は医師・薬剤師に確認する。',
+   detailPlan:[
+     ['玉ねぎ','生玉ねぎを薄く切って15分置く。水にさらさず、めかぶ・納豆などと合わせる。'],
+     ['油','MCTオイルまたはアマニ油を小さじ1目安。胃腸に合わない日は無理しない。'],
+     ['サプリ','B-100、ミネラル、Omega-3、ビタミンCを食後に確認。Magteinは必要時のみ相談して追加。']
+   ],
+   affects:{hba1c:4,ldl:4,bp:2}, skipRate:{hba1c:0.003,ldl:0.12,bp:0.05}, tags:['hba1c','ldl','bp']},
+  {id:'gut_breakfast_stack', cat:'morning', label:'朝食で腸サポート（海藻＋発酵食品）',
+   why:'めかぶ、納豆、キムチ、ヨーグルトで水溶性食物繊維と発酵食品を朝に確保する。腸内環境、食後血糖、LDL、尿酸排出の土台を作る。キムチなど塩分がある食品は量を控えめにする。',
+   detailPlan:[
+     ['海藻','めかぶ、もずくなどを1品。水溶性食物繊維を朝に入れる。'],
+     ['発酵','納豆、キムチ、ヨーグルトから2品以上を目安にする。'],
+     ['調整','塩分が多い日はキムチを少なめにし、水分チェックとセットで完了。']
+   ],
+   affects:{ldl:8,ua:4,hba1c:5,weight:3}, skipRate:{ldl:0.25,ua:0.015,hba1c:0.004}, tags:['ldl','ua','hba1c','weight']},
   {id:'steps_10k', cat:'exercise', label:'1日10,000歩',
    why:'有酸素運動はLDLを分解するリパーゼを活性化。体重低下→内臓脂肪→LDL・血圧改善の連鎖。',
    affects:{ldl:20,hba1c:15,weight:20,bp:12}, skipRate:{ldl:0.7,hba1c:0.015,weight:0.05}, tags:['ldl','hba1c','weight','bp']},
@@ -1041,9 +1063,15 @@ const ROUTINES = [
      ['3セット目','午後：部屋を歩いて物を10個片づける、階段移動、ゴミ集めのどれかを5分']
    ],
    affects:{ldl:5,hba1c:7,weight:7,bp:4}, skipRate:{hba1c:0.006,weight:0.02,bp:0.15}, tags:['ldl','hba1c','weight','bp']},
-  {id:'water_15',  cat:'diet', label:'水・お茶1.5L以上',
-   why:'尿量が増えると尿酸の排泄が増加。1日2L確保で尿酸値0.5〜1.0程度改善が期待できる。',
-   affects:{ua:25,bp:10}, skipRate:{ua:0.08,bp:0.4}, tags:['ua','bp']},
+  {id:'water_04', cat:'diet', label:'④ 12時〜13時 水200ml',
+   why:'昼食時の1杯。食事由来の水分とは別に確保し、午後の尿量を伸ばす。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_05', cat:'diet', label:'⑤ 13時〜15時 水200ml',
+   why:'午後前半の1杯。夕方までに尿量を稼ぐため、食後から早めに水または麦茶を入れる。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_06', cat:'diet', label:'⑥ 15時〜17時 水200ml',
+   why:'午後後半の1杯。カフェイン飲料ではなく、水または麦茶で尿酸を排出しやすい尿量を保つ。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
   {id:'no_fried',  cat:'diet', label:'揚げ物ゼロ',
    why:'揚げ物はトランス脂肪酸・飽和脂肪酸を大量に含む。LDLを直接的に上昇させる最大原因。',
    affects:{ldl:22,weight:12}, skipRate:{ldl:0.9}, tags:['ldl','weight']},
@@ -1065,6 +1093,18 @@ const ROUTINES = [
   {id:'no_alc',    cat:'night', label:'アルコールなし',
    why:'アルコールは尿酸の産生を増やし排泄を阻害する。プリン体より尿酸値への直接影響が大きい。',
    affects:{ua:20,ldl:8,hba1c:5}, skipRate:{ua:0.07,ldl:0.3}, tags:['ua','ldl','hba1c']},
+  {id:'water_07', cat:'diet', label:'⑦ 17時〜19時 水200ml',
+   why:'夕食前後の1杯。夕食が濃い味になっても尿を濃くしすぎないための土台を作る。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_08', cat:'diet', label:'⑧ 19時〜21時 水200ml',
+   why:'入浴や夜の活動で失う水分を補う。入浴前後のどちらかで水または麦茶を200ml。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_09', cat:'diet', label:'⑨ 21時〜23時 水200ml',
+   why:'夜に尿が濃くなるのを防ぐ1杯。飲みすぎで睡眠が崩れる場合は少し早めに飲む。',
+   affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
+  {id:'water_10', cat:'diet', label:'⑩ 就寝前 水200ml',
+   why:'就寝前の最後の補給。夜間の尿酸濃縮を抑える。夜間頻尿がつらい日は量を調整する。',
+   affects:{ua:8,bp:3}, skipRate:{ua:0.025,bp:0.1}, tags:['ua','bp']},
   {id:'no_eat_20', cat:'night', label:'20時以降は食べない',
    why:'深夜の消化は睡眠の質を低下させ成長ホルモン分泌を妨げる。代謝低下→体重・血糖に直撃。',
    affects:{hba1c:10,weight:12,sleep:10}, skipRate:{hba1c:0.01,weight:0.04}, tags:['hba1c','weight','sleep']},
@@ -1126,16 +1166,26 @@ const CATS = {
 };
 
 const ACTIVITY_TARGETS = {
-  water_am:'朝9時まで: 水1杯',
+  water_01:'起床後すぐ: 200ml',
+  water_02:'7〜9時: 200ml',
+  water_03:'9〜11時: 200ml',
   bp_meas:'朝9時まで: 血圧・体重',
   walk_am:'朝9時まで: 15分以上',
   veg_first:'毎食: 最初の5分は野菜',
+  brain_breakfast_stack:'朝食時: 玉ねぎ+油+B群/ミネラル等を確認',
+  gut_breakfast_stack:'朝食時: めかぶ・納豆・キムチ・ヨーグルト',
   steps_10k:'1日合計: 10,000歩',
   squat:'夕方まで: 20回',
   pushup:'夕方まで: 15回',
   hourly_walk:'1回500歩 × 4セット（合計2,000歩）',
   telework_housework:'5分 × 3セット（合計15分）',
-  water_15:'1日合計: 1.5L以上',
+  water_04:'12〜13時: 200ml',
+  water_05:'13〜15時: 200ml',
+  water_06:'15〜17時: 200ml',
+  water_07:'17〜19時: 200ml',
+  water_08:'19〜21時: 200ml',
+  water_09:'21〜23時: 200ml',
+  water_10:'就寝前: 200ml',
   no_fried:'昼・夜: 揚げ物ゼロ',
   chew_well:'毎食: 20回以上噛む',
   seaweed:'昼か夜: 1品',
@@ -1154,10 +1204,16 @@ const ACTIVITY_TARGETS = {
 };
 
 const TIME_BLOCKS = [
-  {key:'am', label:'朝9時まで', target:'起床後の土台', ids:['water_am','bp_meas','walk_am','veg_first','longevity_purpose']},
-  {key:'noon', label:'昼12時', target:'食事と水分', ids:['veg_first','water_15','chew_well','seaweed','fish','no_snack']},
-  {key:'pm', label:'夕3時', target:'活動量の帳尻', ids:['steps_10k','squat','pushup','hourly_walk','telework_housework','water_15','longevity_strength','longevity_social']},
-  {key:'night', label:'夜', target:'悪化を止める', ids:['light_din','no_alc','no_eat_20','sleep7','no_fried','longevity_oral']}
+  {key:'wake', label:'① 起床後すぐ', target:'水200ml', ids:['water_01','bp_meas']},
+  {key:'0709', label:'② 7時〜9時', target:'水200ml', ids:['water_02','walk_am','veg_first','brain_breakfast_stack','gut_breakfast_stack','longevity_purpose']},
+  {key:'0911', label:'③ 9時〜11時', target:'水200ml', ids:['water_03','telework_housework']},
+  {key:'1213', label:'④ 12時〜13時', target:'水200ml', ids:['water_04','chew_well','seaweed','fish','iron_protein','iron_vitc']},
+  {key:'1315', label:'⑤ 13時〜15時', target:'水200ml', ids:['water_05','hourly_walk']},
+  {key:'1517', label:'⑥ 15時〜17時', target:'水200ml', ids:['water_06','steps_10k','squat','pushup','longevity_strength','no_snack']},
+  {key:'1719', label:'⑦ 17時〜19時', target:'水200ml', ids:['water_07','light_din','no_fried','no_alc']},
+  {key:'1921', label:'⑧ 19時〜21時', target:'水200ml', ids:['water_08','no_eat_20','longevity_social']},
+  {key:'2123', label:'⑨ 21時〜23時', target:'水200ml', ids:['water_09','sleep7','longevity_oral']},
+  {key:'bed', label:'⑩ 就寝前', target:'水200ml', ids:['water_10']}
 ];
 
 const OFFICE_PLAN = [
@@ -3127,8 +3183,16 @@ function renderAnalysis(){
      ]},
     {key:'ua',label:'尿酸値',goal:7.0,unit:'',color:'#b07820',
      causes:[
-       {id:'water_15',msg:'水分不足 — 尿量減少で尿酸が体内に蓄積する'},
-       {id:'water_am',msg:'朝の水1杯なし — 朝の腎臓活性化・尿酸排出の機会を逃している'},
+       {id:'water_01',msg:'①起床後すぐの水分不足 — 朝の腎臓活性化・尿酸排出の機会を逃している'},
+       {id:'water_02',msg:'②7時〜9時の水分不足 — 午前の尿が濃くなりやすい'},
+       {id:'water_03',msg:'③9時〜11時の水分不足 — 昼まで尿酸を排出する流れが弱い'},
+       {id:'water_04',msg:'④12時〜13時の水分不足 — 食事とは別の水分確保がなく、午後の尿量が伸びにくい'},
+       {id:'water_05',msg:'⑤13時〜15時の水分不足 — 午後前半の尿酸排出ペースが落ちやすい'},
+       {id:'water_06',msg:'⑥15時〜17時の水分不足 — 夕方までに尿量を稼げず、1日2L排尿ペースから外れやすい'},
+       {id:'water_07',msg:'⑦17時〜19時の水分不足 — 夕食前後に尿が濃くなりやすい'},
+       {id:'water_08',msg:'⑧19時〜21時の水分不足 — 入浴や夜の活動で抜けた水分を補えていない'},
+       {id:'water_09',msg:'⑨21時〜23時の水分不足 — 夜間に尿が濃くなりやすい'},
+       {id:'water_10',msg:'⑩就寝前の水分不足 — 夜間の尿酸濃縮を防ぐ最後の補給が抜けている'},
        {id:'no_alc',msg:'アルコール摂取 — 尿酸産生増加＋排泄阻害のダブル悪化'},
        {id:'seaweed',msg:'海藻類不足 — 尿のアルカリ化が不十分で尿酸が溶けにくい'},
      ]},
@@ -3143,8 +3207,10 @@ function renderAnalysis(){
      ]},
     {key:'sbp',label:'最高血圧',goal:125,unit:'mmHg',color:'#2563a8',
      causes:[
-       {id:'water_15',msg:'水分不足 — 血液粘度が上がり血圧が上昇する'},
-       {id:'water_am',msg:'朝の水1杯なし — 就寝中の脱水が朝の血圧を上昇させる'},
+       {id:'water_01',msg:'①起床後すぐの水分不足 — 就寝中の脱水が朝の血圧を上昇させる'},
+       {id:'water_05',msg:'⑤13時〜15時の水分不足 — 脱水気味で血液粘度が上がり、血圧が上がりやすい'},
+       {id:'water_06',msg:'⑥15時〜17時の水分不足 — 夕方の脱水で夜の血圧負担が増えやすい'},
+       {id:'water_08',msg:'⑧19時〜21時の水分不足 — 入浴による脱水で夜の血圧負担が増えやすい'},
        {id:'steps_10k',msg:'1万歩未達成 — 血管の柔軟性低下・血圧上昇'},
        {id:'sleep7',msg:'睡眠不足 — 交感神経亢進で慢性的な血圧上昇'},
      ]},
@@ -3386,8 +3452,10 @@ function coachLocalHints(){
   if(latest.sbp>=130 || avgSleep<6.5){
     hints.push({type:'warn',icon:'💓',title:'血圧優先なら',desc:'今日は「睡眠を削らない」「高塩分を避ける」「水分を取る」のどれか1つで十分です。'});
   }
-  if(latest.ua>=7 || misses.find(r=>r.id==='water_15')?.miss>0.5){
-    hints.push({type:'warn',icon:'💧',title:'尿酸値優先なら',desc:'運動より先に、水分と飲酒を見ます。水をあと500ml足すだけでも今日の最小ミッションになります。'});
+  const waterMissIds=['water_01','water_02','water_03','water_04','water_05','water_06','water_07','water_08','water_09','water_10'];
+  const waterMiss=misses.filter(r=>waterMissIds.includes(r.id)).reduce((s,r)=>s+r.miss,0)/waterMissIds.length;
+  if(latest.ua>=7 || waterMiss>0.5){
+    hints.push({type:'warn',icon:'💧',title:'尿酸値優先なら',desc:'運動より先に、水分と飲酒を見ます。①起床後すぐ〜⑩就寝前まで、水または麦茶を200mlずつチェックしていくのが最小ミッションです。'});
   }
   if(latest.ldl>=140 || misses.find(r=>r.id==='no_fried')?.miss>0.5){
     hints.push({type:'warn',icon:'🥗',title:'LDL優先なら',desc:'今日は揚げ物を避けるだけでOK。歩数や筋トレは無理ならさぼっても優先度は下げられます。'});
