@@ -149,6 +149,7 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 .tag-hb{background:rgba(155,59,89,0.12);color:#983b59}
 .tag-ht{background:rgba(92,78,145,0.12);color:#5c4e91}
 .tag-weight{background:rgba(42,122,75,0.12);color:var(--ok)}
+.tag-vis{background:rgba(176,120,32,0.12);color:#7a6010}
 .tag-sleep{background:rgba(124,92,191,0.12);color:var(--purple)}
 
 /* PROGRESS SUMMARY */
@@ -163,6 +164,26 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 .form-group input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;color:var(--text);font-size:14px;font-family:'Noto Sans JP',sans-serif;transition:border-color 0.12s;outline:none}
 .form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
 .form-group input::placeholder{color:var(--text3)}
+.form-group input.vital-warn{border-color:var(--warn);color:var(--warn);background:var(--warn-dim);font-weight:700}
+.form-group input.vital-danger{border-color:var(--danger);color:var(--danger);background:var(--danger-dim);font-weight:700}
+.form-group .vital-help{font-size:10px;line-height:1.45;margin-top:4px;color:var(--text3)}
+.form-group .vital-help.warn{color:var(--warn);font-weight:700}
+.form-group .vital-help.danger{color:var(--danger);font-weight:700}
+.goal-progress-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.goal-progress-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow)}
+.goal-progress-card.ok{border-left:4px solid var(--ok)}
+.goal-progress-card.warn{border-left:4px solid var(--warn)}
+.goal-progress-card.danger{border-left:4px solid var(--danger)}
+.goal-progress-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.goal-progress-title{font-size:13px;font-weight:700;color:var(--text)}
+.goal-progress-status{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--bg3);white-space:nowrap}
+.goal-progress-card.ok .goal-progress-status{color:var(--ok);background:var(--ok-dim)}
+.goal-progress-card.warn .goal-progress-status{color:var(--warn);background:var(--warn-dim)}
+.goal-progress-card.danger .goal-progress-status{color:var(--danger);background:var(--danger-dim)}
+.goal-progress-main{font-size:12px;color:var(--text2);line-height:1.7}
+.goal-progress-main strong{font-family:'DM Mono',monospace;color:var(--text);font-size:14px}
+.goal-progress-note{margin-top:8px;font-size:11px;color:var(--text3);line-height:1.6}
+@media(max-width:900px){.goal-progress-grid{grid-template-columns:1fr}}
 .form-group textarea,.coach-question{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;font-family:'Noto Sans JP',sans-serif;line-height:1.6;resize:vertical;min-height:110px;outline:none}
 .form-group textarea:focus,.coach-question:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
 .coach-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px}
@@ -248,6 +269,9 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 .chart-badge.ok{background:var(--ok-dim);color:var(--ok)}
 .chart-badge.warn{background:var(--warn-dim);color:var(--warn)}
 .chart-badge.danger{background:var(--danger-dim);color:var(--danger)}
+.chart-note{font-size:11px;color:var(--text3);line-height:1.6;margin:-6px 0 10px}
+.chart-latest{font-size:11px;color:var(--text2);line-height:1.7;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.chart-latest span{background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:3px 8px}
 
 /* IMPACT / SIMULATOR */
 .impact-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -334,6 +358,9 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 .time-status{font-size:12px;color:var(--text2);line-height:1.45;margin-top:6px}
 .time-missing{font-size:12px;color:var(--danger);line-height:1.5;margin-top:6px}
 .time-score{font-family:'DM Mono',monospace;font-size:18px;font-weight:700;color:var(--text)}
+.bodycomp-advice{margin-top:12px;background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.75}
+.bodycomp-advice strong{color:var(--text)}
+.bodycomp-advice ul{margin:6px 0 0 18px}
 .metric-routine-section{margin-bottom:16px}
 .metric-routine-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
 .metric-routine-title{font-size:14px;font-weight:700;color:var(--text)}
@@ -467,8 +494,10 @@ code,pre,.mono{font-family:'DM Mono',monospace}
   .cal-grid,.cal-header{gap:3px}
   .cal-cell{font-size:10px}
 }
+.rowing-card{margin-top:16px}.rowing-week{font-size:12px;color:var(--text2);margin:12px 0}.rowing-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.rowing-controls .form-group{margin-bottom:0;min-width:0}.rowing-controls input,.rowing-controls select{width:100%}.rowing-plan-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:15px 0 6px}.rowing-plan-title strong{color:#287c87}.rowing-phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.rowing-phases>div{padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px}.rowing-phases b,.rowing-phases span{display:block}.rowing-phases b{font-size:11px;margin-bottom:4px}.rowing-phases span{font-size:10px;color:var(--text2)}.rowing-details{margin-top:14px;border-top:1px solid var(--border);padding-top:13px}.rowing-details summary{cursor:pointer;font-size:12px;color:var(--text)}.rowing-details form{margin-top:15px}.rowing-caution{font-size:12px;line-height:1.7;padding:10px 12px;border-radius:8px;background:#fcf1dd;color:#8a5a18;margin:10px 0}.rowing-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.rowing-checks .check-item{background:transparent;font:inherit;color:var(--text);width:100%;text-align:left;padding:11px;border:1px solid var(--border);border-radius:8px;font-size:11px;align-items:flex-start}.rowing-checks .check-item.checked{background:var(--ok-dim)}.rowing-checks small{color:#287c87}.rowing-schedule-row{display:grid;grid-template-columns:95px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}.rowing-schedule-row b{font-family:monospace;color:#287c87}.rowing-record{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}.rowing-record strong{font-size:12px}.rowing-record .quick-note{overflow-wrap:anywhere}.rowing-card input:disabled{opacity:.5}.rowing-card a{color:#287c87}@media(max-width:700px){.rowing-controls,.rowing-checks{grid-template-columns:1fr}.rowing-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.rowing-record{flex-wrap:wrap}.rowing-schedule-row{grid-template-columns:75px 1fr}}@media(max-width:420px){.rowing-phases{grid-template-columns:1fr}.rowing-card .ergometer-head{flex-direction:column}}
+
 </style>
-</head>
+<style>.workout-exercise{display:grid;grid-template-columns:2fr repeat(3,1fr) auto;gap:8px;margin:12px 0;align-items:end}.workout-exercise label{font-size:12px;min-width:0}.workout-exercise input{width:100%;min-width:0}.workout-record{padding:14px 0;border-bottom:1px solid var(--border)}#workout-card input,#workout-card select,#workout-card textarea{max-width:100%;box-sizing:border-box}#workout-card textarea{width:100%}@media(max-width:700px){.workout-exercise{grid-template-columns:1fr 1fr}.workout-exercise label:first-child{grid-column:1/-1}}</style></head>
 <body>
 <div class="app">
 
@@ -481,7 +510,6 @@ code,pre,.mono{font-family:'DM Mono',monospace}
   <nav class="nav">
     <div class="nav-section">入力・操作</div>
     <div class="nav-item active" onclick="sw('today')"><span class="nav-icon">✅</span><span>今日のノルマ</span></div>
-    <a class="nav-item" href="study.html" style="text-decoration:none"><span class="nav-icon">📚</span><span>資格学習</span></a>
     <div class="nav-item" onclick="sw('record')"><span class="nav-icon">📝</span><span>数値を記録</span></div>
     <div class="nav-item" onclick="sw('meds')"><span class="nav-icon">💊</span><span>お薬管理</span></div>
     <div class="nav-item" onclick="sw('coach')"><span class="nav-icon">💬</span><span>伴走相談</span></div>
@@ -507,6 +535,19 @@ code,pre,.mono{font-family:'DM Mono',monospace}
   </div>
   <div style="padding:0 32px 10px">
     <div class="progress" style="height:4px;margin-bottom:20px"><div class="progress-fill" id="main-prog" style="width:0%;background:var(--accent)"></div></div>
+    <div id="ua-fat-plan-body"></div>
+    <details class="quick-details" id="checkup-plan">
+      <summary>健診後のルーティーン</summary>
+      <div class="quick-details-body">
+        <p class="quick-note">計画とチェック状況は、このブラウザに保存されます。</p>
+        <div id="checkup-plan-items"></div>
+        <div class="quick-actions">
+          <label for="checkup-plan-file">計画ファイル（JSON）を読み込む</label>
+          <input id="checkup-plan-file" type="file" accept=".json,application/json">
+        </div>
+        <p class="quick-note" id="checkup-plan-status" role="status"></p>
+      </div>
+    </details>
     <div id="alert-zone" style="margin-bottom:16px"></div>
     <div class="kpi-grid" id="kpi-row"></div>
     <details class="quick-details">
@@ -517,9 +558,10 @@ code,pre,.mono{font-family:'DM Mono',monospace}
         <div class="form-group"><label>現在の歩数</label><input type="number" id="q-steps" placeholder="例 4500"></div>
         <div class="form-group"><label>水分量 (ml)</label><input type="number" id="q-water_ml" placeholder="例 900"></div>
         <div class="form-group"><label>体重 (kg)</label><input type="number" step="0.1" id="q-wt" placeholder="例 88.5"></div>
-        <div class="form-group"><label>睡眠時間 (h)</label><input type="number" step="0.25" id="q-slp" placeholder="例 6.5"></div>
-        <div class="form-group"><label>最高血圧</label><input type="number" id="q-sbp" placeholder="例 128"></div>
-        <div class="form-group"><label>最低血圧</label><input type="number" id="q-dbp" placeholder="例 82"></div>
+        <div class="form-group"><label>実睡眠時間 (h)</label><input type="number" step="0.25" id="q-slp" placeholder="例 5.5"></div>
+        <div class="form-group"><label>床上時間 (h)</label><input type="number" step="0.25" id="q-bed_time" placeholder="例 7.5"></div>
+        <div class="form-group"><label>起床時 最高血圧</label><input type="number" id="q-sbp" placeholder="例 128"></div>
+        <div class="form-group"><label>起床時 最低血圧</label><input type="number" id="q-dbp" placeholder="例 82"></div>
         <div class="form-group"><label>腹囲 (cm)</label><input type="number" step="0.1" id="q-waist" placeholder="例 95.0"></div>
         <div class="form-group"><label>体脂肪率 (%)</label><input type="number" step="0.1" id="q-bf" placeholder="例 27.0"></div>
       </div>
@@ -530,6 +572,7 @@ code,pre,.mono{font-family:'DM Mono',monospace}
       </div>
     </details>
     <div id="daily-diagnosis" class="day-diagnosis"></div>
+    <div id="ergometer-body"></div>
     <div class="card" style="display:none">
       <div class="card-title">+1,000歩シミュレーター</div>
       <div class="quick-note" style="margin-bottom:10px">
@@ -562,10 +605,8 @@ code,pre,.mono{font-family:'DM Mono',monospace}
       </div>
     </div>
     <div class="time-grid" id="time-summary"></div>
-    <div id="ergometer-body"></div>
     <div id="metric-routine-body"></div>
     <div id="routine-body"></div>
-    <div id="career-study-body"></div>
     <div id="office-plan-body"></div>
   </div>
 </div>
@@ -659,6 +700,21 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 
 <!-- RECORD -->
 <div id="page-record" class="page">
+<section class="card" id="sleep-import">
+<h2 class="card-title">🌙 Huaweiの睡眠画像から記録</h2>
+<p>画像を端末内で読み取ります。候補を確認し、起床日で保存するとトレンドに反映されます。</p>
+<label for="sleep-file">睡眠レポートの画像</label> <input id="sleep-file" type="file" accept="image/jpeg,image/png,image/webp">
+<p id="sleep-status" role="status"></p>
+<img id="sleep-preview" alt="睡眠レポート" style="max-width:180px;max-height:300px" onload="this.hidden=false" hidden>
+<form id="sleep-review" hidden>
+<label>保存する起床日 <input id="sleep-date" type="date" required></label>
+<div id="sleep-fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px;margin:12px 0"></div>
+<label><input id="sleep-overwrite" type="checkbox"> 既存の睡眠値を更新する</label>
+<button id="sleep-save" class="btn btn-primary">睡眠を保存して反映</button>
+</form>
+</section>
+
+<p class="quick-note" style="padding:16px 32px">手入力の数値・食事は画面移動時にも保存します。画像読み取り候補と運動記録は、各欄の保存ボタンで確定します。</p>
   <div class="topbar">
     <div class="page-title">数値を記録</div>
     <div style="display:flex;gap:8px;align-items:center">
@@ -668,6 +724,61 @@ code,pre,.mono{font-family:'DM Mono',monospace}
     </div>
   </div>
   <div style="padding:0 32px">
+<section class="card" id="workout-card" aria-labelledby="workout-title">
+<h2 class="card-title" id="workout-title">🏃 運動・ワークアウト</h2>
+<p class="quick-note">エルゴ・筋トレ・散歩を1日に複数件記録できます。画像の読み取りは端末内OCRで行い、AI利用料はかかりません。画像は送信・保存しません。</p>
+<div id="workout-drop" style="padding:14px;border:1px dashed var(--border2);border-radius:12px">
+<label for="workout-image">📷 ワークアウト画像から自動入力</label><input id="workout-image" type="file" accept="image/jpeg,image/png,image/webp" onchange="workoutImageChosen(event)">
+<p class="quick-note">Huaweiヘルスケアの日本語共有画像（JPEG・PNG・WebP、15MBまで）。ここにドロップもできます。初回のみ辞書をダウンロードします。</p>
+<button type="button" class="btn btn-ghost" onclick="workoutCancelOCR();workoutMessage('読み取りを取り消しました。入力済みの値は残しています。')">画像読み取りを取り消す</button>
+<img id="workout-preview" alt="選択した運動画像（端末内のみ）" style="display:none;max-height:260px;max-width:100%;margin-top:12px" onload="this.style.display='block'" onerror="this.style.display='none'">
+</div>
+<p id="workout-message" role="status" aria-live="polite" class="quick-note"></p>
+<form id="workout-form" onsubmit="workoutSave(event)">
+<div class="form-grid">
+<div class="form-group"><label for="workout-type">ワークアウト種別</label><select id="workout-type" onchange="workoutTypeChanged()"><option value="ergo_hiit">エルゴ（HIIT）</option><option value="ergo_unclassified">エルゴ（強度未分類）</option><option value="ergo_zone2" selected>エルゴ（Zone 2）</option><option value="strength_lower">筋トレ（下半身中心）</option><option value="strength_upper">筋トレ（上半身・体幹）</option><option value="walk">ウォーキング / 散歩</option><option value="other">その他</option></select></div>
+<div class="form-group"><label for="workout-date">実施日時（画像の現地時刻）</label><input id="workout-date" type="datetime-local" required></div>
+<div class="form-group"><label for="workout-duration">実施時間（時:分:秒 / 分:秒 / 分数）</label><input id="workout-duration" type="text" placeholder="00:16:40 または 25" maxlength="12"></div>
+</div>
+<div class="form-group"><label for="workout-detected">画像に表示された運動種別</label><input id="workout-detected" readonly placeholder="手入力時は空欄"></div><p id="workout-candidate" class="quick-note"></p>
+<div id="workout-aerobic"><div class="form-grid"><div class="form-group"><label for="workout-active_calories">活動カロリー (kcal)</label><input id="workout-active_calories" type="number" min="0" max="20000" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-total_calories">総消費カロリー (kcal)</label><input id="workout-total_calories" type="number" min="0" max="20000" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-avg_hr">平均心拍数 (bpm)</label><input id="workout-avg_hr" type="number" min="0" max="250" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-max_hr">最大心拍数 (bpm)</label><input id="workout-max_hr" type="number" min="0" max="250" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-stroke_count">ストローク数 (回)</label><input id="workout-stroke_count" type="number" min="0" max="100000" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-avg_stroke_rate">平均ストローク率 (spm)</label><input id="workout-avg_stroke_rate" type="number" min="0" max="250" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-max_stroke_rate">最大ストローク率 (spm)</label><input id="workout-max_stroke_rate" type="number" min="0" max="250" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-anaerobic_minutes">無酸素ゾーン (分)</label><input id="workout-anaerobic_minutes" type="number" min="0" max="1440" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-aerobic_minutes">有酸素ゾーン (分)</label><input id="workout-aerobic_minutes" type="number" min="0" max="1440" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-fat_burn_minutes">脂肪燃焼ゾーン (分)</label><input id="workout-fat_burn_minutes" type="number" min="0" max="1440" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-warmup_minutes">ウォームアップ (分)</label><input id="workout-warmup_minutes" type="number" min="0" max="1440" step="any" inputmode="decimal" oninput="workoutZoneTotal()"></div><div class="form-group"><label for="workout-aerobic_total">有酸素＋脂肪燃焼 合計 (分)</label><input id="workout-aerobic_total" readonly placeholder="両方入力すると表示"></div><div class="form-group"><label for="workout-extreme_zone">最大ゾーン（表示どおり）</label><input id="workout-extreme_zone" type="text" placeholder="<1分" maxlength="30"></div></div>
+<p class="quick-note">有酸素・脂肪燃焼ゾーンは個別に保存します。機器が表示したゾーン時間で、BDNF量や内臓脂肪の燃焼量を表す数値ではありません。<a href="https://consumer.huawei.com/en/support/content/en-us15922588/" target="_blank" rel="noopener">Huaweiの心拍ゾーン説明</a></p></div>
+<div id="workout-strength" hidden><h3 style="font-size:15px">筋トレ種目</h3><div id="workout-exercises"></div><button type="button" class="btn btn-ghost" onclick="workoutAddExercise()">＋ 種目を追加</button></div>
+<div class="form-grid"><div class="form-group"><label for="workout-rpe">主観的運動強度 RPE（任意、1〜10）</label><input id="workout-rpe" type="number" min="1" max="10" step="1"></div></div>
+<div class="form-group"><label for="workout-memo">体調・フォーム・心拍アラートなどのメモ</label><textarea id="workout-memo" maxlength="2000" rows="3"></textarea></div>
+<p class="quick-note">保存前に画像と値を照合してください。空欄は未記録として扱います。心拍値だけでHIIT・Zone 2や運動の安全性は確定できません。</p>
+<button id="workout-save" type="submit" class="btn btn-primary">運動記録を保存</button><button type="button" class="btn btn-ghost" onclick="workoutResetForm()">新しい記録・編集をやめる</button>
+</form>
+<hr style="margin:20px 0;border:0;border-top:1px solid var(--border)">
+<h3 style="font-size:15px">保存した運動記録</h3><label for="workout-list-date">表示する日</label><input id="workout-list-date" type="date" onchange="workoutListDateChanged()"><button type="button" class="btn btn-ghost" onclick="workoutLoad()">記録を更新</button><span id="workout-load-status" class="quick-note"></span>
+<button id="workout-undo" hidden type="button" class="btn btn-ghost" onclick="workoutUndo()">直前の削除を取り消す</button><div id="workout-list" style="margin-top:12px"></div>
+</section>
+<section class="card" aria-labelledby="scale-title" id="scale-card">
+ <h2 class="card-title" id="scale-title">⚖️ 体重・体組成を画像から入力</h2>
+ <p class="quick-note">測定日時と32項目（基本・体組成16項目、身体組成4項目、部位別12項目）を端末内で読み取ります。外部AI APIを使わず、都度のAI利用料はかかりません。画像は送信・保存しません。</p>
+ <p class="quick-note">Huaweiヘルスケアの日本語共有レポート向け。初回はOCR辞書をダウンロードします。画像・レイアウトによって未読や誤読があるため、保存前に候補を確認してください。</p>
+ <label class="form-group" for="scale-file">共有画像・スクリーンショット（JPEG・PNG・WebP、15MBまで）</label>
+ <input id="scale-file" type="file" accept="image/jpeg,image/png,image/webp" onchange="chooseScaleImage(event)">
+ <button type="button" class="btn btn-ghost" onclick="scaleReset()">画像を取り消す</button>
+ <p id="scale-message" class="quick-note" role="status" aria-live="polite"></p>
+ <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+  <img id="scale-preview" alt="選択した体重計の画像（端末内のみ）" style="max-width:180px;max-height:360px;object-fit:contain" onerror="this.style.display='none'" onload="this.style.display='block'">
+  <form id="scale-review" hidden onsubmit="saveScaleValues(event)" style="flex:1;min-width:0;width:100%">
+<p><strong>読み取り後は保存が必要です。</strong>下の候補を確認し、保存するとトレンドへ反映します。</p><button type="submit" class="btn btn-primary">体組成の候補を保存して反映</button>
+   <div class="form-grid">
+    <div class="form-group"><label for="scale-date">測定日・保存先</label><input id="scale-date" type="date" required onchange="scaleReview()"></div>
+    <div class="form-group"><label for="scale-time">測定時刻</label><input id="scale-time" type="time" required></div>
+   </div><p id="scale-date-status" class="quick-note"></p>
+   <h3 style="margin:18px 0 10px;font-size:15px">基本・体組成</h3><div class="form-grid"><div class="form-group"><label for="scale-wt">体重 kg</label><input id="scale-wt" type="number" min="20" max="350" step="any" inputmode="decimal"><small id="scale-state-wt" class="quick-note"></small></div><div class="form-group"><label for="scale-bmi">BMI </label><input id="scale-bmi" type="number" min="5" max="100" step="any" inputmode="decimal"><small id="scale-state-bmi" class="quick-note"></small></div><div class="form-group"><label for="scale-bf">体脂肪率 %</label><input id="scale-bf" type="number" min="1" max="75" step="any" inputmode="decimal"><small id="scale-state-bf" class="quick-note"></small></div><div class="form-group"><label for="scale-skeletal_muscle">骨格筋量 kg</label><input id="scale-skeletal_muscle" type="number" min="1" max="150" step="any" inputmode="decimal"><small id="scale-state-skeletal_muscle" class="quick-note"></small></div><div class="form-group"><label for="scale-vis">内臓脂肪レベル </label><input id="scale-vis" type="number" min="1" max="60" step="any" inputmode="decimal"><small id="scale-state-vis" class="quick-note"></small></div><div class="form-group"><label for="scale-asm_index">四肢骨格筋指数 kg/m²</label><input id="scale-asm_index" type="number" min="1" max="30" step="any" inputmode="decimal"><small id="scale-state-asm_index" class="quick-note"></small></div><div class="form-group"><label for="scale-waist_ratio">推定ウエスト比 </label><input id="scale-waist_ratio" type="number" min="0.1" max="3" step="any" inputmode="decimal"><small id="scale-state-waist_ratio" class="quick-note"></small></div><div class="form-group"><label for="scale-body_frame">体格 </label><input id="scale-body_frame" type="text" maxlength="30"><small id="scale-state-body_frame" class="quick-note"></small></div><div class="form-group"><label for="scale-body_shape">体型 </label><input id="scale-body_shape" type="text" maxlength="30"><small id="scale-state-body_shape" class="quick-note"></small></div><div class="form-group"><label for="scale-bmr">基礎代謝率 kcal/日</label><input id="scale-bmr" type="number" min="100" max="6000" step="any" inputmode="decimal"><small id="scale-state-bmr" class="quick-note"></small></div><div class="form-group"><label for="scale-body_water">体内水分率 %</label><input id="scale-body_water" type="number" min="1" max="90" step="any" inputmode="decimal"><small id="scale-state-body_water" class="quick-note"></small></div><div class="form-group"><label for="scale-bone_mineral">骨塩量 kg</label><input id="scale-bone_mineral" type="number" min="0.1" max="15" step="any" inputmode="decimal"><small id="scale-state-bone_mineral" class="quick-note"></small></div><div class="form-group"><label for="scale-protein">タンパク質率 %</label><input id="scale-protein" type="number" min="1" max="50" step="any" inputmode="decimal"><small id="scale-state-protein" class="quick-note"></small></div><div class="form-group"><label for="scale-lean_mass">除脂肪体重 kg</label><input id="scale-lean_mass" type="number" min="1" max="300" step="any" inputmode="decimal"><small id="scale-state-lean_mass" class="quick-note"></small></div><div class="form-group"><label for="scale-body_age">体年齢 歳</label><input id="scale-body_age" type="number" min="1" max="130" step="any" inputmode="decimal"><small id="scale-state-body_age" class="quick-note"></small></div><div class="form-group"><label for="scale-pulse_am">測定時心拍数 bpm</label><input id="scale-pulse_am" type="number" min="20" max="250" step="any" inputmode="decimal"><small id="scale-state-pulse_am" class="quick-note"></small></div></div><h3 style="margin:18px 0 10px;font-size:15px">身体組成（kg）</h3><div class="form-grid"><div class="form-group"><label for="scale-water_mass">水分量 kg</label><input id="scale-water_mass" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-water_mass" class="quick-note"></small></div><div class="form-group"><label for="scale-protein_mass">タンパク質量 kg</label><input id="scale-protein_mass" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-protein_mass" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_mass">脂肪量 kg</label><input id="scale-fat_mass" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-fat_mass" class="quick-note"></small></div><div class="form-group"><label for="scale-composition_bone">骨塩量（身体組成欄） kg</label><input id="scale-composition_bone" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-composition_bone" class="quick-note"></small></div></div><h3 style="margin:18px 0 10px;font-size:15px">部位別体脂肪</h3><div class="form-grid"><div class="form-group"><label for="scale-fat_total">部位別体脂肪 合計 kg</label><input id="scale-fat_total" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-fat_total" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_right_arm">右腕 kg</label><input id="scale-fat_right_arm" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-fat_right_arm" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_left_arm">左腕 kg</label><input id="scale-fat_left_arm" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-fat_left_arm" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_trunk">胴体 kg</label><input id="scale-fat_trunk" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-fat_trunk" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_right_leg">右脚 kg</label><input id="scale-fat_right_leg" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-fat_right_leg" class="quick-note"></small></div><div class="form-group"><label for="scale-fat_left_leg">左脚 kg</label><input id="scale-fat_left_leg" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-fat_left_leg" class="quick-note"></small></div></div><h3 style="margin:18px 0 10px;font-size:15px">部位別骨格筋</h3><div class="form-grid"><div class="form-group"><label for="scale-muscle_total">部位別骨格筋 合計 kg</label><input id="scale-muscle_total" type="number" min="0" max="300" step="any" inputmode="decimal"><small id="scale-state-muscle_total" class="quick-note"></small></div><div class="form-group"><label for="scale-muscle_right_arm">右腕 kg</label><input id="scale-muscle_right_arm" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-muscle_right_arm" class="quick-note"></small></div><div class="form-group"><label for="scale-muscle_left_arm">左腕 kg</label><input id="scale-muscle_left_arm" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-muscle_left_arm" class="quick-note"></small></div><div class="form-group"><label for="scale-muscle_trunk">胴体 kg</label><input id="scale-muscle_trunk" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-muscle_trunk" class="quick-note"></small></div><div class="form-group"><label for="scale-muscle_right_leg">右脚 kg</label><input id="scale-muscle_right_leg" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-muscle_right_leg" class="quick-note"></small></div><div class="form-group"><label for="scale-muscle_left_leg">左脚 kg</label><input id="scale-muscle_left_leg" type="number" min="0" max="150" step="any" inputmode="decimal"><small id="scale-state-muscle_left_leg" class="quick-note"></small></div></div>
+   <p class="quick-note">画像の表示値を記録します。小数点・左右の部位・日時を確認してください。推定ウエスト比は腹囲（cm）とは別の項目です。空欄は保存せず、既存値も消しません。同日の取り込みは確認した項目を置き換えます。</p>
+   <p id="scale-existing" class="quick-note"></p>
+   <label id="scale-overwrite-wrap" hidden><input type="checkbox" id="scale-overwrite"> この日の既存値・測定日時の置き換えを確認した</label>
+   <div style="margin-top:12px"><button id="scale-save" type="submit" class="btn btn-primary">確認した項目と測定日時を保存</button></div>
+  </form>
+ </div>
+ <details style="margin-top:18px" ontoggle="if(this.open)scaleRenderSaved()"><summary>保存済みの体組成・部位別記録を確認</summary><label for="scale-history-date">表示する日付</label><input id="scale-history-date" type="date" onchange="scaleRenderSaved()"><p id="scale-saved-time" class="quick-note"></p><div id="scale-saved-values" style="display:grid;gap:6px;font-size:13px"></div></details>
+</section>
+
     <div class="card">
       <div class="card-title">📷 食事写真を解析</div>
       <div class="quick-note" style="margin-bottom:12px">朝・昼・夜・間食のどれかを選んで写真を解析すると、該当する食事ログ欄へ反映します。</div>
@@ -701,21 +812,38 @@ code,pre,.mono{font-family:'DM Mono',monospace}
     </div>
     <div class="card">
       <div class="card-title">🌅 朝に記録</div>
-      <div class="quick-note" style="margin-bottom:12px">起床後の血圧・体重・朝食をここにまとめます。</div>
+      <div class="quick-note" style="margin-bottom:12px">起床後の血圧・朝食・体組成をここにまとめます。体重計の表示順に近い形で、上から順に入力します。</div>
       <div class="form-grid">
-        <div class="form-group"><label>起床時 最高血圧 (mmHg)</label><input type="number" id="r-sbp_am" placeholder="128"></div>
-        <div class="form-group"><label>起床時 最低血圧 (mmHg)</label><input type="number" id="r-dbp_am" placeholder="84"></div>
-        <div class="form-group"><label>起床時 脈拍 (bpm)</label><input type="number" id="r-pulse_am" placeholder="66"></div>
-        <div class="form-group"><label>体重 (kg)</label><input type="number" step="0.1" id="r-wt" placeholder="89.2"></div>
+        <div class="form-group"><label>起床時 最高血圧 (mmHg)</label><input type="number" id="r-sbp_am" placeholder="128" data-vital="sbp_am"></div>
+        <div class="form-group"><label>起床時 最低血圧 (mmHg)</label><input type="number" id="r-dbp_am" placeholder="84" data-vital="dbp_am"></div>
+        <div class="form-group"><label>体重 (kg)</label><input type="number" step="0.1" id="r-wt" placeholder="89.2" data-vital="wt"></div>
+        <div class="form-group"><label>BMI</label><input type="number" step="0.1" id="r-bmi" placeholder="25.2" data-vital="bmi"></div>
+        <div class="form-group"><label>体脂肪率 (%)</label><input type="number" step="0.1" id="r-bf" placeholder="27.2" data-vital="bf"></div>
+        <div class="form-group"><label>骨格筋量 (kg)</label><input type="number" step="0.1" id="r-skeletal_muscle" placeholder="30.0" data-vital="skeletal_muscle"></div>
+        <div class="form-group"><label>内臓脂肪レベル</label><input type="number" step="0.5" id="r-vis" placeholder="14" data-vital="vis"></div>
+        <div class="form-group"><label>四肢骨格筋指数 (kg/㎡)</label><input type="number" step="0.1" id="r-asm_index" placeholder="7.0" data-vital="asm_index"></div>
+        <div class="form-group"><label>推定ウェスト/WHR</label><input type="number" step="0.01" id="r-waist_ratio" placeholder="0.93" data-vital="waist_ratio"></div>
+        <div class="form-group"><label>腹囲 (cm・手入力)</label><input type="number" step="0.1" id="r-waist" placeholder="95.0" data-vital="waist"></div>
+        <div class="form-group"><label>体格</label><input type="text" id="r-body_frame" placeholder="例: 標準 / 大きめ" data-vital="body_frame"></div>
+        <div class="form-group"><label>体型</label><input type="text" id="r-body_shape" placeholder="例: 隠れ肥満 / 筋肉型" data-vital="body_shape"></div>
+        <div class="form-group"><label>基礎代謝率 (kcal/日)</label><input type="number" id="r-bmr" placeholder="1650" data-vital="bmr"></div>
+        <div class="form-group"><label>体内水分率 (%)</label><input type="number" step="0.1" id="r-body_water" placeholder="52.0" data-vital="body_water"></div>
+        <div class="form-group"><label>骨塩量 (kg)</label><input type="number" step="0.1" id="r-bone_mineral" placeholder="3.0" data-vital="bone_mineral"></div>
+        <div class="form-group"><label>タンパク質 (%)</label><input type="number" step="0.1" id="r-protein" placeholder="16.0" data-vital="protein"></div>
+        <div class="form-group"><label>除脂肪体重 (kg)</label><input type="number" step="0.1" id="r-lean_mass" placeholder="65.0" data-vital="lean_mass"></div>
+        <div class="form-group"><label>体年齢</label><input type="number" id="r-body_age" placeholder="55" data-vital="body_age"></div>
+        <div class="form-group"><label>心拍数 (bpm)</label><input type="number" id="r-pulse_am" placeholder="66" data-vital="pulse_am"></div>
         <div class="form-group"><label>朝食</label><textarea id="meal-breakfast" rows="3" placeholder="例: ご飯、納豆、味噌汁"></textarea><button type="button" class="med-mini-btn" onclick="analyzeMealSlot('breakfast')">朝食AIコメント</button><div id="meal-comment-breakfast" class="meal-ai-comment"></div></div>
       </div>
+      <p class="quick-note">体重計画像は画面上部の「体重計の画像から入力」で読み取れます（端末内OCR・AI API不要）。</p>
+      <div id="body-composition-advice" class="bodycomp-advice">体組成を保存すると、内臓脂肪・筋肉・水分・基礎代謝から今日の改善ポイントを表示します。</div>
     </div>
     <div class="card">
       <div class="card-title">☀️ 昼に記録</div>
       <div class="quick-note" style="margin-bottom:12px">昼食と日中の水分をざっくり残します。</div>
       <div class="form-grid">
         <div class="form-group"><label>昼食</label><textarea id="meal-lunch" rows="3" placeholder="例: そば、サラダ"></textarea><button type="button" class="med-mini-btn" onclick="analyzeMealSlot('lunch')">昼食AIコメント</button><div id="meal-comment-lunch" class="meal-ai-comment"></div></div>
-        <div class="form-group"><label>水分量 (ml)</label><input type="number" id="r-water_ml" placeholder="1500"></div>
+        <div class="form-group"><label>水分量 (ml)</label><input type="number" id="r-water_ml" placeholder="1500" data-vital="water_ml"></div>
         <div class="form-group"><label>メモ</label><textarea id="meal-note" rows="3" placeholder="例: 外食、塩分多め、腹八分目"></textarea></div>
       </div>
       <div class="quick-grid" style="margin-bottom:0">
@@ -731,12 +859,13 @@ code,pre,.mono{font-family:'DM Mono',monospace}
         <div class="form-group"><label>間食・夜食</label><textarea id="meal-snack" rows="3" placeholder="例: チョコ、ナッツ、夜食なし"></textarea><button type="button" class="med-mini-btn" onclick="analyzeMealSlot('snack')">間食AIコメント</button><div id="meal-comment-snack" class="meal-ai-comment"></div></div>
         <div class="form-group"><label>飲み物・飲酒</label><textarea id="meal-drink" rows="3" placeholder="例: 水1500ml、ビール1本"></textarea></div>
         <div class="form-group"><label>サプリ</label><textarea id="meal-supplements" rows="3" placeholder="例: ビタミンD、EPA、マグネシウム"></textarea><button type="button" class="med-mini-btn" onclick="analyzeMealSlot('supplements')">サプリAIコメント</button><div id="meal-comment-supplements" class="meal-ai-comment"></div></div>
-        <div class="form-group"><label>歩数</label><input type="number" id="r-steps" placeholder="10000"></div>
-        <div class="form-group"><label>就寝時 最高血圧 (mmHg)</label><input type="number" id="r-sbp_pm" placeholder="122"></div>
-        <div class="form-group"><label>就寝時 最低血圧 (mmHg)</label><input type="number" id="r-dbp_pm" placeholder="78"></div>
-        <div class="form-group"><label>就寝時 脈拍 (bpm)</label><input type="number" id="r-pulse_pm" placeholder="64"></div>
-        <div class="form-group"><label>睡眠時間 (h)</label><input type="number" step="0.25" id="r-slp" placeholder="6.5"></div>
-        <div class="form-group"><label>睡眠スコア</label><input type="number" id="r-slpscore" placeholder="73"></div>
+        <div class="form-group"><label>歩数</label><input type="number" id="r-steps" placeholder="10000" data-vital="steps"></div>
+        <div class="form-group"><label>就寝時 最高血圧 (mmHg)</label><input type="number" id="r-sbp_pm" placeholder="122" data-vital="sbp_pm"></div>
+        <div class="form-group"><label>就寝時 最低血圧 (mmHg)</label><input type="number" id="r-dbp_pm" placeholder="78" data-vital="dbp_pm"></div>
+        <div class="form-group"><label>就寝時 脈拍 (bpm)</label><input type="number" id="r-pulse_pm" placeholder="64" data-vital="pulse_pm"></div>
+        <div class="form-group"><label>実睡眠時間 (h)</label><input type="number" step="0.25" id="r-slp" placeholder="5.5" data-vital="slp"></div>
+        <div class="form-group"><label>床上時間 (h)</label><input type="number" step="0.25" id="r-bed_time" placeholder="7.5" data-vital="bed_time"></div>
+        <div class="form-group"><label>睡眠スコア</label><input type="number" id="r-slpscore" placeholder="73" data-vital="slpscore"></div>
       </div>
       <div class="quick-grid" style="margin-bottom:0">
         <label class="check-item" style="margin:0"><input type="checkbox" id="meal-alcohol" style="width:auto;margin-top:3px"> 飲酒あり</label>
@@ -751,14 +880,14 @@ code,pre,.mono{font-family:'DM Mono',monospace}
       <div class="card-title">📏 週1で確認</div>
       <div class="quick-note" style="margin-bottom:12px">体脂肪や体組成はブレやすいので、週1回の同じ曜日・同じ時間帯がおすすめです。</div>
       <div class="form-grid">
-        <div class="form-group"><label>体脂肪率 (%)</label><input type="number" step="0.1" id="r-bf" placeholder="27.2"></div>
-        <div class="form-group"><label>内臓脂肪レベル</label><input type="number" step="0.5" id="r-vis" placeholder="14"></div>
-        <div class="form-group"><label>推定ウエスト / 腹囲 (cm)</label><input type="number" step="0.1" id="r-waist" placeholder="95.0"></div>
-        <div class="form-group"><label>基礎代謝率 (kcal/日)</label><input type="number" id="r-bmr" placeholder="1650"></div>
-        <div class="form-group"><label>骨格筋量 (kg)</label><input type="number" step="0.1" id="r-skeletal_muscle" placeholder="30.0"></div>
-        <div class="form-group"><label>四肢骨格筋指数 (kg/㎡)</label><input type="number" step="0.1" id="r-asm_index" placeholder="7.0"></div>
-        <div class="form-group"><label>除脂肪体重 (kg)</label><input type="number" step="0.1" id="r-lean_mass" placeholder="65.0"></div>
-        <div class="form-group"><label>体内水分量 (%)</label><input type="number" step="0.1" id="r-body_water" placeholder="52.0"></div>
+        <div class="form-group"><label>体脂肪率 (%)</label><input type="number" step="0.1" id="r-weekly-bf" placeholder="27.2" data-vital="bf"></div>
+        <div class="form-group"><label>内臓脂肪レベル</label><input type="number" step="0.5" id="r-weekly-vis" placeholder="14" data-vital="vis"></div>
+        <div class="form-group"><label>推定ウエスト / 腹囲 (cm)</label><input type="number" step="0.1" id="r-weekly-waist" placeholder="95.0" data-vital="waist"></div>
+        <div class="form-group"><label>基礎代謝率 (kcal/日)</label><input type="number" id="r-weekly-bmr" placeholder="1650" data-vital="bmr"></div>
+        <div class="form-group"><label>骨格筋量 (kg)</label><input type="number" step="0.1" id="r-weekly-skeletal_muscle" placeholder="30.0" data-vital="skeletal_muscle"></div>
+        <div class="form-group"><label>四肢骨格筋指数 (kg/㎡)</label><input type="number" step="0.1" id="r-weekly-asm_index" placeholder="7.0" data-vital="asm_index"></div>
+        <div class="form-group"><label>除脂肪体重 (kg)</label><input type="number" step="0.1" id="r-weekly-lean_mass" placeholder="65.0" data-vital="lean_mass"></div>
+        <div class="form-group"><label>体内水分量 (%)</label><input type="number" step="0.1" id="r-weekly-body_water" placeholder="52.0" data-vital="body_water"></div>
       </div>
     </div>
     <div class="card">
@@ -767,18 +896,18 @@ code,pre,.mono{font-family:'DM Mono',monospace}
         毎日入力する項目ではありません。健診や採血結果が出た日に記録します。
       </div>
       <div class="form-grid">
-        <div class="form-group"><label>LDL (mg/dl)</label><input type="number" id="r-ldl" placeholder="179"></div>
-        <div class="form-group"><label>尿酸値</label><input type="number" step="0.1" id="r-ua" placeholder="8.1"></div>
-        <div class="form-group"><label>HbA1c (%)</label><input type="number" step="0.1" id="r-hba1c" placeholder="6.1"></div>
-        <div class="form-group"><label>空腹時血糖 (mg/dl)</label><input type="number" id="r-fg" placeholder="109"></div>
-        <div class="form-group"><label>中性脂肪 (mg/dl)</label><input type="number" id="r-tg" placeholder="70"></div>
-        <div class="form-group"><label>HDL (mg/dl)</label><input type="number" id="r-hdl" placeholder="50"></div>
-        <div class="form-group"><label>ヘマトクリット Ht (%)</label><input type="number" step="0.1" id="r-ht" placeholder="検査票の数値"></div>
-        <div class="form-group"><label>Ht 基準下限 (%)</label><input type="number" step="0.1" id="r-ht_min" placeholder="検査票の下限"></div>
-        <div class="form-group"><label>Ht 基準上限 (%)</label><input type="number" step="0.1" id="r-ht_max" placeholder="検査票の上限"></div>
-        <div class="form-group"><label>ヘモグロビン Hb (g/dL)</label><input type="number" step="0.1" id="r-hb" placeholder="例: 13.0"></div>
-        <div class="form-group"><label>Hb 基準下限 (g/dL)</label><input type="number" step="0.1" id="r-hb_min" placeholder="13.3"></div>
-        <div class="form-group"><label>Hb 基準上限 (g/dL)</label><input type="number" step="0.1" id="r-hb_max" placeholder="17.9"></div>
+        <div class="form-group"><label>LDL (mg/dl)</label><input type="number" id="r-ldl" placeholder="179" data-vital="ldl"></div>
+        <div class="form-group"><label>尿酸値</label><input type="number" step="0.1" id="r-ua" placeholder="8.1" data-vital="ua"></div>
+        <div class="form-group"><label>HbA1c (%)</label><input type="number" step="0.1" id="r-hba1c" placeholder="6.1" data-vital="hba1c"></div>
+        <div class="form-group"><label>空腹時血糖 (mg/dl)</label><input type="number" id="r-fg" placeholder="109" data-vital="fg"></div>
+        <div class="form-group"><label>中性脂肪 (mg/dl)</label><input type="number" id="r-tg" placeholder="70" data-vital="tg"></div>
+        <div class="form-group"><label>HDL (mg/dl)</label><input type="number" id="r-hdl" placeholder="50" data-vital="hdl"></div>
+        <div class="form-group"><label>ヘマトクリット Ht (%)</label><input type="number" step="0.1" id="r-ht" placeholder="検査票の数値" data-vital="ht"></div>
+        <div class="form-group"><label>Ht 基準下限 (%)</label><input type="number" step="0.1" id="r-ht_min" placeholder="検査票の下限" data-vital="ht_min"></div>
+        <div class="form-group"><label>Ht 基準上限 (%)</label><input type="number" step="0.1" id="r-ht_max" placeholder="検査票の上限" data-vital="ht_max"></div>
+        <div class="form-group"><label>ヘモグロビン Hb (g/dL)</label><input type="number" step="0.1" id="r-hb" placeholder="例: 13.0" data-vital="hb"></div>
+        <div class="form-group"><label>Hb 基準下限 (g/dL)</label><input type="number" step="0.1" id="r-hb_min" placeholder="13.3" data-vital="hb_min"></div>
+        <div class="form-group"><label>Hb 基準上限 (g/dL)</label><input type="number" step="0.1" id="r-hb_max" placeholder="17.9" data-vital="hb_max"></div>
       </div>
       <div class="quick-note">Htの単位は通常「%」です。Ht・Hb低値には鉄不足以外の原因もあるため、低値が続く、息切れ・立ちくらみ・強い疲労がある場合は医療機関で原因を確認してください。</div>
     </div>
@@ -907,6 +1036,9 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 <div id="page-trends" class="page">
   <div class="topbar"><div class="page-title">📈 トレンド</div></div>
   <div style="padding:0 32px">
+<div id="trend-drafts" class="card" hidden role="status" style="border:2px solid #b65b21"></div>
+<section class="card" id="metric-explorer"><h2 class="card-title">入力した全項目の推移・記録一覧</h2><p class="quick-note">保存した値と日付をそのまま表示します。空欄は未記録、0は記録値です。画像読み取りの候補は、保存後に反映されます。</p><label for="trend-metric">表示項目</label><select id="trend-metric" onchange="renderMetricExplorer()"></select> <label for="trend-range">表示期間</label><select id="trend-range" onchange="renderMetricExplorer()"><option value="all">全期間</option><option value="30">直近30日</option><option value="90">直近90日</option><option value="365">直近365日</option></select><p id="trend-source-status" role="status"></p><p id="trend-value-summary"></p><div style="height:250px;position:relative" id="trend-detail-wrap"><canvas id="chart-detail" aria-label="選択項目の保存値推移" role="img"></canvas></div><details><summary>保存値と日付を照合</summary><div style="max-height:320px;overflow:auto"><table style="width:100%"><thead><tr><th>記録日・時刻</th><th>保存値</th></tr></thead><tbody id="trend-value-rows"></tbody></table></div></details></section>
+<section class="card"><h2 class="card-title">🚣 エルゴ実施時間</h2><label for="workout-period">集計単位</label><select id="workout-period" onchange="workoutRenderTrends()"><option value="week">週ごと（直近8週）</option><option value="month">月ごと（直近6か月）</option></select><button type="button" class="btn btn-ghost" onclick="workoutLoad()">最新の運動記録を取得</button><div id="workout-chart-status" aria-live="polite"></div><div style="height:260px;position:relative"><canvas id="workout-chart" role="img" aria-label="HIIT・Zone 2・強度未分類の実施時間の積み上げグラフ"></canvas></div><details><summary>集計値を表示</summary><p id="workout-chart-summary" class="quick-note"></p></details><p class="quick-note">分類したワークアウト全体の時間です。無酸素ゾーンの時間とは異なります。旧ローイング記録のAをHIIT、BをZone 2相当として含めます（旧プラン名に基づく分類）。体組成グラフの▲・●は実施日で、因果関係や脂肪燃焼量を示すものではありません。</p></section>    <div id="goal-progress-body" class="goal-progress-grid"></div>
     <div class="chart-grid">
       <div class="chart-card">
         <div class="chart-header"><div class="chart-title">体重 (kg)</div><div class="chart-badge" id="wt-badge">—</div></div>
@@ -926,12 +1058,113 @@ code,pre,.mono{font-family:'DM Mono',monospace}
       </div>
     </div>
     <div class="chart-card" style="margin-bottom:16px">
-      <div class="chart-header"><div class="chart-title">血液検査の推移 (記録がある日のみ)</div></div>
-      <div style="position:relative;height:200px"><canvas id="chart-blood" role="img" aria-label="血液検査推移">血液検査の推移</canvas></div>
+      <div class="chart-header"><div class="chart-title">週1体組成の見方</div></div>
+      <div class="chart-note">数値の意味が混ざらないよう、各項目を別グラフに分けました。点線は目標線または維持目安です。</div>
+      <div class="chart-latest">
+        <span>体脂肪率: 設定した目標値</span>
+        <span>内臓脂肪: 9.5以下を当面目標</span>
+        <span>腹囲: 設定した目標値</span>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">体脂肪率 (%)</div><div class="chart-badge" id="bf-badge">—</div></div>
+        <div class="chart-note">低いほどよい方向。点線はアプリ目標です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-bf" role="img" aria-label="体脂肪率推移">体脂肪率の推移</canvas></div>
+        <div id="bf-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">内臓脂肪レベル</div><div class="chart-badge" id="vis-badge">—</div></div>
+        <div class="chart-note">今回の尿酸対策の主軸。点線は3か月目標 9.5 です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-vis" role="img" aria-label="内臓脂肪レベル推移">内臓脂肪レベルの推移</canvas></div>
+        <div id="vis-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">腹囲 / 推定ウエスト (cm)</div><div class="chart-badge" id="waist-badge">—</div></div>
+        <div class="chart-note">お腹まわりの実感に近い値。点線はアプリ目標です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-waist" role="img" aria-label="腹囲推移">腹囲の推移</canvas></div>
+        <div id="waist-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">基礎代謝 (kcal/日)</div><div class="chart-badge" id="bmr-badge">—</div></div>
+        <div class="chart-note">個人差が大きいため、健康基準ではなく初回値を維持目安にします。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-bmr" role="img" aria-label="基礎代謝推移">基礎代謝の推移</canvas></div>
+        <div id="bmr-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">骨格筋量 (kg)</div><div class="chart-badge" id="skeletal_muscle-badge">—</div></div>
+        <div class="chart-note">減量中に落としすぎないことを見る値。点線は初回値です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-skeletal_muscle" role="img" aria-label="骨格筋量推移">骨格筋量の推移</canvas></div>
+        <div id="skeletal_muscle-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">四肢骨格筋指数 (kg/㎡)</div><div class="chart-badge" id="asm_index-badge">—</div></div>
+        <div class="chart-note">筋肉の少なさを見る補助指標。点線は低下注意ライン 7.0 です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-asm_index" role="img" aria-label="四肢骨格筋指数推移">四肢骨格筋指数の推移</canvas></div>
+        <div id="asm_index-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">除脂肪体重 (kg)</div><div class="chart-badge" id="lean_mass-badge">—</div></div>
+        <div class="chart-note">脂肪以外の重さ。減量中も大きく落とさないことを確認します。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-lean_mass" role="img" aria-label="除脂肪体重推移">除脂肪体重の推移</canvas></div>
+        <div id="lean_mass-latest" class="chart-latest"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">体内水分量 (%)</div><div class="chart-badge" id="body_water-badge">—</div></div>
+        <div class="chart-note">水分状態の補助指標。点線は下限目安 50% です。</div>
+        <div style="position:relative;height:190px"><canvas id="chart-body_water" role="img" aria-label="体内水分量推移">体内水分量の推移</canvas></div>
+        <div id="body_water-latest" class="chart-latest"></div>
+      </div>
     </div>
     <div class="chart-card" style="margin-bottom:16px">
-      <div class="chart-header"><div class="chart-title">Ht・Hbの推移 (記録がある日のみ)</div></div>
-      <div style="position:relative;height:200px"><canvas id="chart-redblood" role="img" aria-label="ヘマトクリットとヘモグロビン推移">Ht・Hbの推移</canvas></div>
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">血液検査・赤血球系の推移 (記録がある日のみ)</div>
+          <div class="chart-sub">単位が違う数値を無理に重ねず、1項目ずつ基準線と最新値を見ます。</div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">LDLコレステロール</div><div class="chart-sub">低いほど改善方向。目標線を下回るかを見る。</div></div><span id="ldl-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="ldl-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-ldl" role="img" aria-label="LDLコレステロール推移">LDL推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">尿酸値</div><div class="chart-sub">水分、内臓脂肪、アルコール量の結果を見る。</div></div><span id="ua-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="ua-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-ua" role="img" aria-label="尿酸値推移">尿酸値推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">HbA1c</div><div class="chart-sub">食後血糖・体脂肪・歩行習慣の長期結果を見る。</div></div><span id="hba1c-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="hba1c-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-hba1c" role="img" aria-label="HbA1c推移">HbA1c推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">空腹時血糖</div><div class="chart-sub">100mg/dL未満を目安に、週ごとの上下を見る。</div></div><span id="fg-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="fg-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-fg" role="img" aria-label="空腹時血糖推移">空腹時血糖推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">中性脂肪</div><div class="chart-sub">アルコール、糖質、内臓脂肪の影響を見ます。</div></div><span id="tg-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="tg-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-tg" role="img" aria-label="中性脂肪推移">中性脂肪推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">HDLコレステロール</div><div class="chart-sub">高いほど改善方向。運動と魚・良質な脂の反映を見る。</div></div><span id="hdl-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="hdl-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-hdl" role="img" aria-label="HDLコレステロール推移">HDL推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">Ht ヘマトクリット</div><div class="chart-sub">血液全体に占める赤血球の割合。低めなら疲労感・持久力と合わせて見る。</div></div><span id="ht-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="ht-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-ht" role="img" aria-label="Ht推移">Ht推移</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">Hb ヘモグロビン</div><div class="chart-sub">酸素を運ぶ主成分。基準下限を下回るかを重点確認。</div></div><span id="hb-badge" class="pill">未記録</span></div>
+        <div class="metric-latest" id="hb-latest"></div>
+        <div style="position:relative;height:210px"><canvas id="chart-hb" role="img" aria-label="Hb推移">Hb推移</canvas></div>
+      </div>
     </div>
     <div class="section-spacer"></div>
   </div>
@@ -1008,7 +1241,27 @@ code,pre,.mono{font-family:'DM Mono',monospace}
 
 <script>
 // ========== DATA ==========
+// 運用開始日に合わせて変更する（YYYY-MM-DD、日本時間の暦日）。
+const EPILEPSY_QUOTA_START_DATE = '2026-10-22';
+const EPILEPSY_QUOTAS = [
+  {id:'epi_caffeine_50', cat:'epilepsy', label:'カフェインは1日合計50mg以下（個人目標）',
+   why:'朝の緑茶を含め、コーヒー・お茶・食品などの合計量で確認。緑茶1杯の含有量は量・抽出方法で変わるため、1杯で50mg以下とは判定しない。その後は麦茶などのノンカフェイン飲料を選ぶ。デカフェにも少量含まれる場合がある。',
+   affects:{}, skipRate:{}, tags:[], trackingOnly:true, startDate:EPILEPSY_QUOTA_START_DATE},
+  {id:'epi_lunch_40', cat:'epilepsy', label:'昼食は食物繊維から ＆ 糖質40g以下（個人目標）',
+   why:'海藻・野菜などから食べ、昼食全体の糖質を確認。そば・オートミールも量や付け合わせで糖質が変わる。この目標の達成からデジャブ・意識減損の予防効果は判定しない。食事内容は主治医の方針を優先する。',
+   affects:{}, skipRate:{}, tags:[], trackingOnly:true, startDate:EPILEPSY_QUOTA_START_DATE},
+  {id:'epi_alcohol_limit', cat:'epilepsy', label:'飲酒なし、または個人目標の純アルコール10g未満＋水を併飲',
+   why:'10g未満や水の併飲を発作に対する安全保証として扱わない。主治医から禁酒の指示がある場合は飲酒なしでチェックする。日常的に多量飲酒している場合の急な断酒は医療機関に相談する。',
+   affects:{}, skipRate:{}, tags:[], trackingOnly:true, startDate:EPILEPSY_QUOTA_START_DATE},
+  {id:'epi_sleep_rhythm', cat:'epilepsy', label:'就寝・起床は予定時刻からそれぞれ1時間以内（個人目標）',
+   why:'前夜の就寝と今朝の起床を、自分の予定時刻と比較して確認する。時刻が揃っていても睡眠不足は別に確認し、既存の睡眠時間の記録も続ける。',
+   affects:{}, skipRate:{}, tags:[], trackingOnly:true, startDate:EPILEPSY_QUOTA_START_DATE}
+];
+
 const ROUTINES = [
+ {id:'workout_ergo',cat:'exercise',label:'エルゴ実施（HIIT 15分 or Zone 2 25分）',why:'実施時間の記録目安です。対応する運動を登録すると自動チェック。休養を優先する日は実施を強制せず、手動でも切り替えられます。',affects:{},skipRate:{},tags:[],trackingOnly:true,startDate:'2026-10-24'},
+ {id:'workout_strength',cat:'exercise',label:'筋トレ（自重 / レジスタンス）',why:'種目・セット・回数を記録。筋トレ登録時に自動チェックし、手動でも切り替えられます。',affects:{},skipRate:{},tags:[],trackingOnly:true,startDate:'2026-10-24'},
+  ...EPILEPSY_QUOTAS,
   {id:'water_01',  cat:'diet', label:'① 起床後すぐ 水200ml',
    why:'寝ている間に失われた水分を戻し、腎臓を動かして尿酸を尿として排出する最初のスイッチを入れる。',
    affects:{ua:8,bp:4}, skipRate:{ua:0.025,bp:0.12}, tags:['ua','bp']},
@@ -1021,8 +1274,8 @@ const ROUTINES = [
   {id:'bp_meas',   cat:'morning', label:'血圧・体重を毎朝測定',
    why:'異変の早期発見。測定習慣がないと悪化に気づかず手遅れになる。',
    affects:{bp:5,weight:5}, skipRate:{}, tags:['bp','weight']},
-  {id:'walk_am',   cat:'morning', label:'朝散歩（日光浴・15分以上）',
-   why:'朝日→セロトニン→夜のメラトニン→深い睡眠。有酸素運動でHDL増加・LDL低下。',
+  {id:'walk_am',   cat:'morning', label:'朝の光と運動（散歩 または ローイング＋光）',
+   why:'朝散歩15分、または専用欄の室内ローイングと無理のない範囲の自然光を組み合わせる。体調不良の日は休養を優先し、室内運動だけで光を浴びたことにはしない。運動記録からこの項目を自動完了にはしない。',
    affects:{ldl:12,hba1c:8,weight:10,sleep:15}, skipRate:{ldl:0.4,hba1c:0.01}, tags:['ldl','hba1c','weight','sleep']},
   {id:'veg_first', cat:'morning', label:'食事は野菜から（ベジファースト）',
    why:'食物繊維が先に胃に入ることで糖吸収が緩やかになり食後血糖スパイクを抑制。',
@@ -1043,18 +1296,45 @@ const ROUTINES = [
      ['調整','塩分が多い日はキムチを少なめにし、水分チェックとセットで完了。']
    ],
    affects:{ldl:8,ua:4,hba1c:5,weight:3}, skipRate:{ldl:0.25,ua:0.015,hba1c:0.004}, tags:['ldl','ua','hba1c','weight']},
+  {id:'ua_urine_color', cat:'diet', label:'尿の色を確認（薄い黄色〜透明）',
+   why:'水分ノルマが足りているかをその場で判定するセルフモニタリング。濃い黄色が続く日は、尿酸排出の土台である水分が不足しているサインとして扱う。',
+   affects:{ua:10,bp:3}, skipRate:{ua:0.03,bp:0.08}, tags:['ua','bp']},
+  {id:'no_sugary_drinks', cat:'diet', label:'清涼飲料水・ジュースをゼロ',
+   why:'果糖を含む飲料は尿酸産生と内臓脂肪の両方に不利。水分補給は水か麦茶などの無糖ノンカフェイン飲料に寄せる。',
+   affects:{ua:16,hba1c:8,weight:8,vis:12}, skipRate:{ua:0.05,hba1c:0.008,weight:0.03,vis:0.04}, tags:['ua','hba1c','weight','vis']},
+  {id:'postmeal_easy_walk', cat:'exercise', label:'食後10分ゆる歩き（週5回目標）',
+   why:'食後15〜60分以内に、会話できる程度の軽い歩行を入れる。食後血糖の上昇と内臓脂肪への蓄積を抑え、尿酸値を上げやすい激しい運動は避ける。',
+   affects:{ua:8,hba1c:14,weight:14,bp:5,vis:16}, skipRate:{ua:0.02,hba1c:0.012,weight:0.04,bp:0.08,vis:0.045}, tags:['ua','hba1c','weight','bp','vis']},
+  {id:'weekly_visceral_check', cat:'morning', label:'週1回：腹囲・内臓脂肪レベルを記録',
+   why:'毎日の体重はブレるため、腹囲と内臓脂肪レベルは週1回の平均目線で見る。3か月で体重3%減、腹囲3cm減、内臓脂肪レベル13.0→9台を目標にする。',
+   affects:{ua:6,weight:10,vis:10}, skipRate:{ua:0.01,weight:0.02,vis:0.02}, tags:['ua','weight','vis']},
+  {id:'vis_breakfast_protein', cat:'morning', label:'朝食でたんぱく質を1品入れる',
+   why:'朝に卵・納豆・ヨーグルト・魚・鶏肉などを入れ、昼前の空腹と間食を抑える。筋肉を落とさず内臓脂肪を減らす土台にする。',
+   affects:{vis:14,hba1c:5,weight:8}, skipRate:{vis:0.04,hba1c:0.004,weight:0.025}, tags:['vis','hba1c','weight']},
+  {id:'vis_lunch_carb_half', cat:'diet', label:'昼の主食は半分〜普通盛りで止める',
+   why:'昼のご飯・麺・パンを大盛りにしない。午後の眠気、血糖スパイク、内臓脂肪への余剰エネルギー蓄積を減らす。',
+   affects:{vis:16,hba1c:8,weight:8}, skipRate:{vis:0.05,hba1c:0.006,weight:0.025}, tags:['vis','hba1c','weight']},
+  {id:'vis_evening_walk', cat:'exercise', label:'夕方〜夕食後に10分歩く',
+   why:'夕方以降の血糖を筋肉で使い、夜間に余ったエネルギーを内臓脂肪へ回しにくくする。きつい運動ではなく、息が上がりすぎない歩きでよい。',
+   affects:{vis:18,ua:4,hba1c:10,weight:10,bp:4}, skipRate:{vis:0.05,ua:0.01,hba1c:0.008,weight:0.03}, tags:['vis','ua','hba1c','weight','bp']},
+  {id:'indoor_bike_visceral_15', cat:'exercise', label:'歩けない日は室内バイク15分',
+   why:'室内バイクは歩けない日の代替として、会話できる強度で15分。ローイングとは別種目なので、同じ運動を両方に重複記録しない。',
+   affects:{vis:14,hba1c:6,weight:8,bp:3}, skipRate:{vis:0.035,hba1c:0.004,weight:0.02}, tags:['vis','hba1c','weight','bp']},
+  {id:'vis_no_late_carbs', cat:'night', label:'夜は主食・甘い物を追加しない',
+   why:'夕食後のご飯追加、菓子、アイス、甘い飲み物を避ける。夜の余剰カロリーは内臓脂肪になりやすいため、腹八分目とセットで守る。',
+   affects:{vis:20,ua:4,hba1c:10,weight:12}, skipRate:{vis:0.06,ua:0.012,hba1c:0.01,weight:0.04}, tags:['vis','ua','hba1c','weight']},
   {id:'steps_10k', cat:'exercise', label:'1日10,000歩',
    why:'有酸素運動はLDLを分解するリパーゼを活性化。体重低下→内臓脂肪→LDL・血圧改善の連鎖。',
-   affects:{ldl:20,hba1c:15,weight:20,bp:12}, skipRate:{ldl:0.7,hba1c:0.015,weight:0.05}, tags:['ldl','hba1c','weight','bp']},
+   affects:{ldl:20,hba1c:15,weight:20,bp:12,vis:18}, skipRate:{ldl:0.7,hba1c:0.015,weight:0.05,vis:0.05}, tags:['ldl','hba1c','weight','bp','vis']},
   {id:'squat',     cat:'exercise', label:'スクワット20回',
    why:'大腿筋は体最大の筋肉。筋肉量増加→基礎代謝UP→血糖消費増加→HbA1c低下。',
-   affects:{hba1c:8,weight:8}, skipRate:{hba1c:0.008}, tags:['hba1c','weight']},
+   affects:{hba1c:8,weight:8,vis:8}, skipRate:{hba1c:0.008,vis:0.02}, tags:['hba1c','weight','vis']},
   {id:'pushup',    cat:'exercise', label:'膝付き腕立て15回',
    why:'上半身筋肉でインスリン感受性改善。血糖の筋肉への取り込みを促進。',
    affects:{hba1c:6,weight:5}, skipRate:{hba1c:0.006}, tags:['hba1c','weight']},
   {id:'hourly_walk',cat:'exercise', label:'500歩×4セット（合計2,000歩）',
    why:'午前・昼食後・午後・夕方など、都合のよい4回に分けて歩く。連続して座る時間を減らし、食後血糖と血圧への負担を抑える。',
-   affects:{hba1c:10,bp:5}, skipRate:{hba1c:0.01}, tags:['hba1c','bp']},
+   affects:{hba1c:10,bp:5,vis:8}, skipRate:{hba1c:0.01,vis:0.02}, tags:['hba1c','bp','vis']},
   {id:'telework_housework',cat:'exercise', label:'テレワーク家事運動 5分×3セット',
    why:'仕事の区切りに立って家事を行い、座りっぱなしを中断する。掃除や洗濯物の運搬など、立って全身を動かす家事を合計15分行う。',
    detailPlan:[
@@ -1062,7 +1342,7 @@ const ROUTINES = [
      ['2セット目','昼：洗濯物を運ぶ・干す・取り込む、または台所を5分片づける'],
      ['3セット目','午後：部屋を歩いて物を10個片づける、階段移動、ゴミ集めのどれかを5分']
    ],
-   affects:{ldl:5,hba1c:7,weight:7,bp:4}, skipRate:{hba1c:0.006,weight:0.02,bp:0.15}, tags:['ldl','hba1c','weight','bp']},
+   affects:{ldl:5,hba1c:7,weight:7,bp:4,vis:8}, skipRate:{hba1c:0.006,weight:0.02,bp:0.15,vis:0.02}, tags:['ldl','hba1c','weight','bp','vis']},
   {id:'water_04', cat:'diet', label:'④ 12時〜13時 水200ml',
    why:'昼食時の1杯。食事由来の水分とは別に確保し、午後の尿量を伸ばす。',
    affects:{ua:7,bp:3}, skipRate:{ua:0.02,bp:0.1}, tags:['ua','bp']},
@@ -1084,9 +1364,25 @@ const ROUTINES = [
   {id:'fish',      cat:'diet', label:'青魚・大豆製品を摂る',
    why:'EPA/DHAがLDLを下げHDLを上げる。大豆のイソフラボンもLDL低下作用あり。',
    affects:{ldl:15,hba1c:5}, skipRate:{ldl:0.5}, tags:['ldl','hba1c']},
+  {id:'prebiotic_fiber', cat:'diet', label:'腸のエサ（豆・きのこ・雑穀・根菜）を1品',
+   why:'発酵食品だけでなく、腸内細菌のエサになる食物繊維を毎日入れる。豆類、きのこ、オートミール、もち麦、ごぼうなどを1品足すと腸の土台が安定しやすい。',
+   detailPlan:[
+     ['豆','納豆以外に、豆腐・大豆・レンズ豆・枝豆などを1品。'],
+     ['きのこ・根菜','きのこ、ごぼう、玉ねぎ、海藻を汁物や副菜に入れる。'],
+     ['主食','白米だけの日は、もち麦・オートミール・雑穀を少量足す。']
+   ],
+   affects:{ldl:8,ua:4,hba1c:6,weight:4}, skipRate:{ldl:0.25,ua:0.015,hba1c:0.004}, tags:['ldl','ua','hba1c','weight']},
+  {id:'brain_polyphenol', cat:'diet', label:'脳サポート食材（葉物・ベリー・ナッツ）を1つ',
+   why:'葉物野菜、ベリー、ナッツは抗酸化成分・葉酸・良質な脂質を食事に足しやすい。青魚や玉ねぎの朝食チェックと合わせ、脳の材料を1日単位でそろえる。',
+   detailPlan:[
+     ['葉物','ほうれん草、小松菜、ブロッコリー、サラダ菜などを1品。'],
+     ['ベリー','冷凍ブルーベリーをヨーグルトに少量追加。'],
+     ['ナッツ','無塩くるみ・アーモンドを少量。間食ではなく食事の一部として扱う。']
+   ],
+   affects:{ldl:5,hba1c:4,bp:2}, skipRate:{ldl:0.12,hba1c:0.003,bp:0.05}, tags:['ldl','hba1c','bp']},
   {id:'light_din', cat:'diet', label:'夕食を軽め（腹八分目）',
    why:'夜間の余剰カロリーは内臓脂肪として蓄積→LDL上昇・インスリン抵抗性悪化の悪循環。',
-   affects:{ldl:10,hba1c:10,weight:15}, skipRate:{ldl:0.4,hba1c:0.01,weight:0.05}, tags:['ldl','hba1c','weight']},
+   affects:{ldl:10,hba1c:10,weight:15,vis:18}, skipRate:{ldl:0.4,hba1c:0.01,weight:0.05,vis:0.055}, tags:['ldl','hba1c','weight','vis']},
   {id:'no_snack',  cat:'diet', label:'間食なし',
    why:'間食は血糖値を1日中高い状態に保つ。HbA1cは「常時」の血糖値が蓄積した指標。',
    affects:{hba1c:12,weight:10}, skipRate:{hba1c:0.012,weight:0.03}, tags:['hba1c','weight']},
@@ -1108,8 +1404,11 @@ const ROUTINES = [
   {id:'no_eat_20', cat:'night', label:'20時以降は食べない',
    why:'深夜の消化は睡眠の質を低下させ成長ホルモン分泌を妨げる。代謝低下→体重・血糖に直撃。',
    affects:{hba1c:10,weight:12,sleep:10}, skipRate:{hba1c:0.01,weight:0.04}, tags:['hba1c','weight','sleep']},
-  {id:'sleep7',    cat:'night', label:'7時間以上の睡眠確保',
-   why:'睡眠不足はコルチゾール急上昇→血糖値・LDL・血圧の三重悪化。最も重要な習慣の一つ。',
+  {id:'bed_time7', cat:'night', label:'床上7時間以上（横になっていた時間）',
+   why:'寝床に入っていた時間を確保するノルマ。達成していても実睡眠が短い場合は、睡眠時間不足ではなく途中覚醒・睡眠の質の問題として切り分ける。',
+   affects:{sleep:10,bp:5,weight:4}, skipRate:{bp:0.15,weight:0.01}, tags:['sleep','bp','weight']},
+  {id:'sleep7',    cat:'night', label:'実睡眠7時間以上（覚醒時間を除く）',
+   why:'横になっていた時間ではなく、途中覚醒を除いた実睡眠で判定する。実睡眠不足はコルチゾール急上昇→血糖値・LDL・血圧の三重悪化につながりやすい。',
    affects:{hba1c:12,ldl:10,bp:15,weight:8}, skipRate:{hba1c:0.012,ldl:0.5,bp:0.6}, tags:['hba1c','ldl','bp','weight']},
   {id:'iron_protein', cat:'diet', label:'鉄・たんぱく質を含む食品を1食',
    why:'赤身肉、魚、卵、大豆などで造血に必要な鉄とたんぱく質を食事から確保する。低値の原因は鉄不足とは限らないため、食事改善と原因確認を分けて考える。',
@@ -1149,15 +1448,17 @@ const ROUTINES = [
    ],
    affects:{bp:4,weight:3}, skipRate:{bp:0.15}, tags:['bp','weight']},
 ];
+// 新規ノルマを開始日前の未達として数えない。
+function routinesOnDate(dateStr){
+  return ROUTINES.filter(r=>!r.startDate || dateStr>=r.startDate);
+}
+function routineMissRate(r,dates){
+  const eligible=dates.filter(d=>!r.startDate || d>=r.startDate);
+  return eligible.length ? eligible.filter(d=>!DB[d]?.c?.[r.id]).length/eligible.length : 0;
+}
 const ERGOMETER_WEEK_TARGET = 3;
-const CAREER_STUDY_TASKS = [
-  {id:'career_survey_theory',time:'25分',label:'測量士補の総合講義動画',target:'動画2本を視聴'},
-  {id:'career_survey_text',time:'10分',label:'対応範囲を総合講義テキストで確認',target:'重要点を3つ記録'},
-  {id:'career_survey_questions',time:'20分',label:'測量士補の過去問題',target:'10問解き、正答数を確認'},
-  {id:'career_error_log',time:'5分',label:'間違い直し',target:'誤答を1問以上、原因と公式まで確認'}
-];
-
 const CATS = {
+  epilepsy:{label:'🧠 てんかんの生活管理（個人目標）', color:'#7c5cbf'},
   morning: {label:'🌅 朝のルーティーン', color:'#7c5cbf'},
   exercise:{label:'🏃 運動・活動',       color:'#2a7a4b'},
   diet:    {label:'🥗 食事管理',         color:'#b07820'},
@@ -1165,15 +1466,36 @@ const CATS = {
   longevity:{label:'🌳 百歳ノルマ',       color:'#2f7d63'},
 };
 
+const UA_VISCERAL_MILESTONES = [
+  {month:1, ua:'7.8', visceral:'12.0', weight:'-1%', waist:'-1cm', focus:'水分2Lと果糖飲料ゼロを固め、むくみと腹の張りを落とす'},
+  {month:2, ua:'7.4', visceral:'10.5', weight:'-2%', waist:'-2cm', focus:'食後ゆる歩きと夜の軽量化で、内臓脂肪の燃焼を安定させる'},
+  {month:3, ua:'7.1', visceral:'9.5〜9.0', weight:'-3%', waist:'-3cm超', focus:'血液検査で尿酸値・中性脂肪・腎機能を確認する'}
+];
+
+const UA_VISCERAL_BASELINE = {ua:8.1, visceral:13.0};
+
 const ACTIVITY_TARGETS = {
+  epi_caffeine_50:'終日: 合計50mg以下（個人目標）',
+  epi_lunch_40:'昼食: 食物繊維から・糖質40g以下（個人目標）',
+  epi_alcohol_limit:'終日: 主治医の指示と個人目標を確認',
+  epi_sleep_rhythm:'前夜〜今朝: 予定時刻との差を確認',
   water_01:'起床後すぐ: 200ml',
   water_02:'7〜9時: 200ml',
   water_03:'9〜11時: 200ml',
   bp_meas:'朝9時まで: 血圧・体重',
-  walk_am:'朝9時まで: 15分以上',
+  walk_am:'朝: 散歩15分 または ローイング＋自然光',
   veg_first:'毎食: 最初の5分は野菜',
   brain_breakfast_stack:'朝食時: 玉ねぎ+油+B群/ミネラル等を確認',
   gut_breakfast_stack:'朝食時: めかぶ・納豆・キムチ・ヨーグルト',
+  ua_urine_color:'1日1回: 尿の色が薄い黄色〜透明か確認',
+  no_sugary_drinks:'終日: 清涼飲料水・ジュースゼロ',
+  postmeal_easy_walk:'食後: 10分ゆる歩き（週5回目標）',
+  weekly_visceral_check:'週1回: 腹囲・内臓脂肪レベルを記録',
+  vis_breakfast_protein:'朝食時: たんぱく質を1品',
+  vis_lunch_carb_half:'昼食時: 主食は半分〜普通盛り',
+  vis_evening_walk:'夕方〜夕食後: 10分歩く',
+  indoor_bike_visceral_15:'歩けない日: 室内バイク15分',
+  vis_no_late_carbs:'夜: 主食・甘い物を追加しない',
   steps_10k:'1日合計: 10,000歩',
   squat:'夕方まで: 20回',
   pushup:'夕方まで: 15回',
@@ -1190,11 +1512,14 @@ const ACTIVITY_TARGETS = {
   chew_well:'毎食: 20回以上噛む',
   seaweed:'昼か夜: 1品',
   fish:'昼か夜: 1品',
+  prebiotic_fiber:'昼か夜: 豆・きのこ・雑穀・根菜から1品',
+  brain_polyphenol:'昼か夜: 葉物・ベリー・ナッツから1つ',
   light_din:'夜: 腹八分目',
   no_snack:'昼間: 間食なし',
   no_alc:'夜: アルコールなし',
   no_eat_20:'夜20時以降: 食べない',
-  sleep7:'夜: 7時間以上',
+  sleep7:'夜: 実睡眠7時間以上',
+  bed_time7:'夜: 床上7時間以上',
   iron_protein:'朝・昼・夜のどこか1食',
   iron_vitc:'鉄を含む食事と同時に',
   longevity_strength:'1分×10工程（合計10分）',
@@ -1205,14 +1530,14 @@ const ACTIVITY_TARGETS = {
 
 const TIME_BLOCKS = [
   {key:'wake', label:'① 起床後すぐ', target:'水200ml', ids:['water_01','bp_meas']},
-  {key:'0709', label:'② 7時〜9時', target:'水200ml', ids:['water_02','walk_am','veg_first','brain_breakfast_stack','gut_breakfast_stack','longevity_purpose']},
-  {key:'0911', label:'③ 9時〜11時', target:'水200ml', ids:['water_03','telework_housework']},
-  {key:'1213', label:'④ 12時〜13時', target:'水200ml', ids:['water_04','chew_well','seaweed','fish','iron_protein','iron_vitc']},
+  {key:'0709', label:'② 7時〜9時', target:'水200ml', ids:['water_02','walk_am','veg_first','brain_breakfast_stack','gut_breakfast_stack','vis_breakfast_protein','weekly_visceral_check','longevity_purpose']},
+  {key:'0911', label:'③ 9時〜11時', target:'水200ml', ids:['water_03','telework_housework','ua_urine_color','no_sugary_drinks']},
+  {key:'1213', label:'④ 12時〜13時', target:'水200ml', ids:['water_04','chew_well','seaweed','fish','prebiotic_fiber','brain_polyphenol','vis_lunch_carb_half','postmeal_easy_walk','iron_protein','iron_vitc']},
   {key:'1315', label:'⑤ 13時〜15時', target:'水200ml', ids:['water_05','hourly_walk']},
   {key:'1517', label:'⑥ 15時〜17時', target:'水200ml', ids:['water_06','steps_10k','squat','pushup','longevity_strength','no_snack']},
-  {key:'1719', label:'⑦ 17時〜19時', target:'水200ml', ids:['water_07','light_din','no_fried','no_alc']},
-  {key:'1921', label:'⑧ 19時〜21時', target:'水200ml', ids:['water_08','no_eat_20','longevity_social']},
-  {key:'2123', label:'⑨ 21時〜23時', target:'水200ml', ids:['water_09','sleep7','longevity_oral']},
+  {key:'1719', label:'⑦ 17時〜19時', target:'水200ml', ids:['water_07','vis_evening_walk','indoor_bike_visceral_15','light_din','no_fried','no_alc']},
+  {key:'1921', label:'⑧ 19時〜21時', target:'水200ml', ids:['water_08','vis_no_late_carbs','no_eat_20','longevity_social']},
+  {key:'2123', label:'⑨ 21時〜23時', target:'水200ml', ids:['water_09','bed_time7','sleep7','longevity_oral']},
   {key:'bed', label:'⑩ 就寝前', target:'水200ml', ids:['water_10']}
 ];
 
@@ -1246,13 +1571,14 @@ const MED_TIME_PATTERNS = {
   'am,noon':'朝昼'
 };
 
-const VITAL_FIELDS = ['sbp','dbp','pulse','sbp_am','dbp_am','pulse_am','sbp_pm','dbp_pm','pulse_pm','wt','bf','vis','waist','bmr','steps','water_ml','slp','slpscore','skeletal_muscle','asm_index','lean_mass','body_water','ldl','ua','hba1c','fg','tg','hdl','ht','ht_min','ht_max','hb','hb_min','hb_max'];
-const QUICK_FIELDS = ['steps','water_ml','wt','slp','sbp','dbp','waist','bf','vis'];
+const VITAL_FIELDS = ['sbp','dbp','pulse','sbp_am','dbp_am','pulse_am','sbp_pm','dbp_pm','pulse_pm','wt','bmi','bf','skeletal_muscle','vis','asm_index','waist_ratio','waist','bmr','body_water','bone_mineral','protein','lean_mass','body_age','steps','water_ml','slp','bed_time','slpscore','ldl','ua','hba1c','fg','tg','hdl','ht','ht_min','ht_max','hb','hb_min','hb_max'];
+const VITAL_TEXT_FIELDS = ['body_frame','body_shape'];
+const QUICK_FIELDS = ['steps','water_ml','wt','slp','bed_time','sbp','dbp','waist','bf','vis'];
 const GOAL_FIELDS = ['wt','sbp','dbp','ldl','ua','hba1c','steps','water_ml','slp','bf','waist'];
 const MEAL_TEXT_FIELDS = ['breakfast','lunch','dinner','snack','drink','supplements','note'];
 const MEAL_FLAG_FIELDS = ['out','alcohol','fried','late'];
 const MEAL_COMMENT_FIELDS = ['breakfast','lunch','dinner','snack','supplements','daily_total'];
-const DEFAULT_GOALS = {wt:83,sbp:125,dbp:80,ldl:119,ua:7.0,hba1c:5.5,steps:10000,water_ml:1500,slp:7,bf:25,waist:90};
+const DEFAULT_GOALS = {wt:83,sbp:125,dbp:80,ldl:119,ua:7.0,hba1c:5.5,steps:10000,water_ml:1500,slp:7,bed_time:7,bf:25,waist:90};
 const BASELINE = {wt:89.2,sbp:128,ldl:179,ua:8.1,hba1c:6.1,fg:109,steps:0,slp:0};
 const LAB_RANGES = {
   hb:{min:13.3,max:17.9,unit:'g/dL'},
@@ -1264,7 +1590,164 @@ const METRIC_INFO = {
   ldl:   {label:'LDL',   unit:'mg/dl',warn:140,  danger:160,  color:'#c96a2a'},
   ua:    {label:'尿酸値', unit:'',     warn:7.5,  danger:8.5,  color:'#b07820'},
   hba1c: {label:'HbA1c', unit:'%',    warn:5.9,  danger:6.3,  color:'#c0392b'},
+  vis:   {label:'内臓脂肪', unit:'',     warn:10,   danger:13,   color:'#b07820'},
 };
+
+
+const VITAL_THRESHOLDS = {
+  sbp:{label:'最高血圧',unit:'mmHg',warn:130,danger:140,goalKey:'sbp',lowerBetter:true},
+  dbp:{label:'最低血圧',unit:'mmHg',warn:80,danger:90,goalKey:'dbp',lowerBetter:true},
+  sbp_am:{label:'起床時最高血圧',unit:'mmHg',warn:130,danger:140,goalKey:'sbp',lowerBetter:true},
+  dbp_am:{label:'起床時最低血圧',unit:'mmHg',warn:80,danger:90,goalKey:'dbp',lowerBetter:true},
+  sbp_pm:{label:'就寝時最高血圧',unit:'mmHg',warn:130,danger:140,goalKey:'sbp',lowerBetter:true},
+  dbp_pm:{label:'就寝時最低血圧',unit:'mmHg',warn:80,danger:90,goalKey:'dbp',lowerBetter:true},
+  bmi:{label:'BMI',unit:'',warn:25,danger:30,goal:24.9,lowerBetter:true},
+  bf:{label:'体脂肪率',unit:'%',warn:25,danger:30,goalKey:'bf',lowerBetter:true},
+  vis:{label:'内臓脂肪',unit:'',warn:10,danger:13,goal:9.5,lowerBetter:true},
+  waist:{label:'腹囲',unit:'cm',warn:90,danger:95,goalKey:'waist',lowerBetter:true},
+  waist_ratio:{label:'推定ウエスト比',unit:'',warn:0.90,danger:0.95,goal:0.89,lowerBetter:true},
+  body_water:{label:'体内水分率',unit:'%',warn:50,danger:48,goal:50,lowerBetter:false},
+  protein:{label:'タンパク質',unit:'%',warn:16,danger:15,goal:16,lowerBetter:false},
+  body_age:{label:'体年齢',unit:'歳',warn:52,danger:55,goal:51,lowerBetter:true},
+  pulse:{label:'心拍数',unit:'bpm',warn:90,danger:100,goal:80,lowerBetter:true},
+  pulse_am:{label:'心拍数',unit:'bpm',warn:90,danger:100,goal:80,lowerBetter:true},
+  pulse_pm:{label:'就寝時心拍数',unit:'bpm',warn:90,danger:100,goal:80,lowerBetter:true},
+  ldl:{label:'LDL',unit:'mg/dL',warn:140,danger:160,goalKey:'ldl',lowerBetter:true},
+  ua:{label:'尿酸値',unit:'mg/dL',warn:7.0,danger:8.0,goalKey:'ua',lowerBetter:true},
+  hba1c:{label:'HbA1c',unit:'%',warn:5.6,danger:6.0,goalKey:'hba1c',lowerBetter:true},
+  fg:{label:'空腹時血糖',unit:'mg/dL',warn:100,danger:126,goal:99,lowerBetter:true},
+  tg:{label:'中性脂肪',unit:'mg/dL',warn:150,danger:200,goal:149,lowerBetter:true},
+  hdl:{label:'HDL',unit:'mg/dL',warn:40,danger:35,goal:40,lowerBetter:false},
+  hb:{label:'Hb',unit:'g/dL',rangeKey:'hb'},
+  ht:{label:'Ht',unit:'%',rangeKey:'ht'}
+};
+
+const GOAL_PROGRESS_METRICS = [
+  {key:'vis',label:'内臓脂肪',unit:'',goal:()=>9.5,lowerBetter:true,cause:'夕食量、食後歩行、アルコール、昼の主食大盛りを確認'},
+  {key:'waist',label:'腹囲',unit:'cm',goal:()=>GOALS.waist,lowerBetter:true,cause:'腹囲は夜食・飲酒・内臓脂肪の影響が出やすい'},
+  {key:'bf',label:'体脂肪率',unit:'%',goal:()=>GOALS.bf,lowerBetter:true,cause:'揚げ物・間食・夜の主食追加、筋トレ不足を確認'},
+  {key:'wt',label:'体重',unit:'kg',goal:()=>GOALS.wt,lowerBetter:true,cause:'夜の余剰カロリー、歩数不足、睡眠不足、飲酒日を確認'},
+  {key:'sbp',label:'最高血圧',unit:'mmHg',goal:()=>GOALS.sbp,lowerBetter:true,cause:'睡眠、塩分、脱水、歩数、ストレスを確認'},
+  {key:'ldl',label:'LDL',unit:'mg/dL',goal:()=>GOALS.ldl,lowerBetter:true,cause:'揚げ物、飽和脂肪酸、食物繊維不足、歩数不足を確認'},
+  {key:'ua',label:'尿酸値',unit:'mg/dL',goal:()=>GOALS.ua,lowerBetter:true,cause:'水分10回、飲酒、内臓脂肪、果糖飲料を確認'},
+  {key:'hba1c',label:'HbA1c',unit:'%',goal:()=>GOALS.hba1c,lowerBetter:true,cause:'食後歩行、間食、睡眠、夜の炭水化物を確認'}
+];
+
+function numericInputValue(id){
+  const el=document.getElementById(id);
+  if(!el||el.value==='')return null;
+  const n=Number(el.value);
+  return Number.isFinite(n)?n:null;
+}
+
+function vitalGoal(def){
+  if(def.goalKey && GOALS[def.goalKey]!=null)return GOALS[def.goalKey];
+  if(def.goal!=null)return def.goal;
+  return null;
+}
+
+function getVitalJudgement(key,value){
+  const def=VITAL_THRESHOLDS[key];
+  if(!def||value==null)return null;
+  if(def.rangeKey){
+    const min=numericInputValue('r-'+def.rangeKey+'_min') ?? getLatestLabBound(def.rangeKey,'min');
+    const max=numericInputValue('r-'+def.rangeKey+'_max') ?? getLatestLabBound(def.rangeKey,'max');
+    if(min!=null && value<min)return {level:'danger',text:`基準下限 ${min}${def.unit} 未満`};
+    if(max!=null && value>max)return {level:'danger',text:`基準上限 ${max}${def.unit} 超え`};
+    if(min!=null||max!=null)return {level:'ok',text:`基準 ${min??'-'}〜${max??'-'}${def.unit}`};
+    return null;
+  }
+  const goal=vitalGoal(def);
+  const bad = def.lowerBetter ? value>=def.warn : value<=def.warn;
+  const veryBad = def.lowerBetter ? value>=def.danger : value<=def.danger;
+  if(veryBad)return {level:'danger',text:`注意ライン ${def.danger}${def.unit} ${def.lowerBetter?'以上':'以下'}`};
+  if(bad)return {level:'warn',text:`基準/目標 ${goal??def.warn}${def.unit} に対して要注意`};
+  return {level:'ok',text:goal!=null?`目標 ${goal}${def.unit}`:'基準内'};
+}
+
+function updateVitalInputStatus(){
+  VITAL_FIELDS.forEach(key=>{
+    const el=document.getElementById('r-'+key);
+    if(!el)return;
+    el.classList.remove('vital-warn','vital-danger');
+    const parent=el.closest('.form-group');
+    let help=parent?.querySelector('.vital-help[data-for="'+key+'"]');
+    if(help){help.remove();help=null}
+    const value=el.value===''?null:Number(el.value);
+    if(value==null || Number.isNaN(value))return;
+    const judge=getVitalJudgement(key,value);
+    if(!judge || judge.level==='ok')return;
+    el.classList.add(judge.level==='danger'?'vital-danger':'vital-warn');
+    if(parent){
+      help=document.createElement('div');
+      help.className='vital-help '+judge.level;
+      help.dataset.for=key;
+      help.textContent=judge.text;
+      parent.appendChild(help);
+    }
+  });
+}
+
+function recordedPoints(key){
+  return Object.keys(DB).sort().map(date=>({date,value:vitalValue(DB[date]?.v,key)})).filter(p=>p.value!=null);
+}
+
+function daysBetween(a,b){
+  return Math.max(1,Math.round((new Date(b)-new Date(a))/86400000));
+}
+
+function estimateGoalProgress(def){
+  const pts=recordedPoints(def.key);
+  const goal=Number(def.goal?.());
+  if(!pts.length || !Number.isFinite(goal))return null;
+  const latest=pts[pts.length-1];
+  const first=pts[0];
+  const targetDate=new Date(first.date);
+  targetDate.setDate(targetDate.getDate()+90);
+  const daysElapsed=daysBetween(first.date,latest.date);
+  const daysLeft=Math.max(0,Math.ceil((targetDate-new Date(todayStr))/86400000));
+  const start=Number(first.value);
+  const now=Number(latest.value);
+  const totalNeeded=goal-start;
+  const done=now-start;
+  const expected=start+(totalNeeded*Math.min(daysElapsed,90)/90);
+  const reached=def.lowerBetter ? now<=goal : now>=goal;
+  const onTrack=def.lowerBetter ? now<=expected : now>=expected;
+  const deltaPerDay=daysElapsed>0?(now-start)/daysElapsed:0;
+  const remaining=goal-now;
+  let etaDays=null;
+  if((def.lowerBetter && deltaPerDay<0) || (!def.lowerBetter && deltaPerDay>0)){
+    etaDays=Math.ceil(Math.abs(remaining/deltaPerDay));
+  }
+  const progressPct=totalNeeded===0?100:Math.max(0,Math.min(100,Math.round(done/totalNeeded*100)));
+  return {first,latest,goal,daysElapsed,daysLeft,expected,reached,onTrack,etaDays,progressPct};
+}
+
+function renderGoalProgress(){
+  const el=document.getElementById('goal-progress-body');
+  if(!el)return;
+  const cards=GOAL_PROGRESS_METRICS.map(def=>{
+    const p=estimateGoalProgress(def);
+    if(!p)return '';
+    const cls=p.reached?'ok':(p.onTrack?'ok':'danger');
+    const status=p.reached?'達成圏':(p.onTrack?'予定内':'遅れ');
+    const eta=p.etaDays!=null?`${p.etaDays}日ペース`:'改善ペース未形成';
+    const expectedText=`予定値 ${p.expected.toFixed(def.unit==='%'||def.key==='ua'||def.key==='vis'?1:0)}${def.unit}`;
+    return `<div class="goal-progress-card ${cls}">
+      <div class="goal-progress-head">
+        <div class="goal-progress-title">${def.label}</div>
+        <div class="goal-progress-status">${status}</div>
+      </div>
+      <div class="goal-progress-main">
+        最新 <strong>${p.latest.value}${def.unit}</strong> / 目標 <strong>${p.goal}${def.unit}</strong><br>
+        90日逆算: ${p.daysElapsed}日経過、残り${p.daysLeft}日。${expectedText}<br>
+        到達見込み: ${eta}、進捗 ${p.progressPct}%
+      </div>
+      ${p.reached?'':`<div class="goal-progress-note">遅れを見る時の確認: ${def.cause}</div>`}
+    </div>`;
+  }).filter(Boolean).join('');
+  el.innerHTML=cards || '<div class="goal-progress-card"><div class="goal-progress-title">目標逆算</div><div class="goal-progress-main">まだ判定できる記録がありません。体重・血圧・尿酸値などを2回以上記録すると予定との差が見えます。</div></div>';
+}
 
 let DB = {};
 let GOALS = {...DEFAULT_GOALS};
@@ -1277,13 +1760,37 @@ let barcodeScanTimer = null;
 let barcodeCodes = [];
 let barcodeScanning = false;
 let barcodeDetecting = false;
+const MED_PAGE_PASSWORD_HASH = '5c95e2712ccd23d09f40abb3884dfba746c6231d484c511af2702edcf782b0ac';
+
+async function sha256Text(value){
+  const bytes=new TextEncoder().encode(value);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function unlockMedicationPage(){
+  if(sessionStorage.getItem('hrtrack_med_unlocked')==='1')return true;
+  if(!window.crypto?.subtle){
+    alert('このブラウザではお薬管理のパスワード確認を利用できません。Cloudflareの公開URLで開いてください。');
+    return false;
+  }
+  const input=prompt('お薬管理を開くにはパスワードを入力してください');
+  if(input==null)return false;
+  const ok=(await sha256Text(input))===MED_PAGE_PASSWORD_HASH;
+  if(ok){
+    sessionStorage.setItem('hrtrack_med_unlocked','1');
+    return true;
+  }
+  alert('パスワードが違います');
+  return false;
+}
 
 // ========== STORAGE (Cloudflare D1 API) ==========
 // オフライン書き込みキュー：API呼び出し失敗時にlocalStorageへフォールバック
 const PENDING_KEY = 'hrtrack_pending';
 
-function getPending(){ try{return JSON.parse(localStorage.getItem(PENDING_KEY)||'[]')}catch{return []} }
-function addPending(p){ const q=getPending(); q.push(p); localStorage.setItem(PENDING_KEY,JSON.stringify(q)) }
+function getPending(){try{const q=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]');if(!Array.isArray(q))return [];return [...new Map(q.filter(p=>p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)).map(p=>[p.date,p])).values()];}catch{return []}}
+function addPending(p){const q=getPending().filter(x=>x.date!==p.date);q.push(JSON.parse(JSON.stringify(p)));localStorage.setItem(PENDING_KEY,JSON.stringify(q));}
 function clearPending(){ localStorage.removeItem(PENDING_KEY) }
 
 async function readApiJson(res){
@@ -1304,20 +1811,25 @@ async function readApiJson(res){
 
 // 起動時に全データをAPIから取得してDB/GOALSに展開
 async function loadDB(){
+  const syncRevision=dayRevision,syncPending=getPending();
   setStatus('loading','データを読み込んでいます...');
   try{
     const res = await fetch('/api/data');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const payload = await readApiJson(res);
-    DB    = payload.db    || {};
+    mergeRemoteDays(payload.db||{},syncRevision,syncPending);
     GOALS = {...DEFAULT_GOALS, ...(payload.goals||{})};
     // オフライン中に溜まった書き込みをフラッシュ
     await flushPending();
-    setStatus('ok','');
+    cacheDays();setStatus(getPending().length?'warn':'ok',getPending().length?'未同期の記録があります':'');
   }catch(e){
     // APIが到達不能でもlocalStorageキャッシュで動作継続
     setStatus('warn','オフラインモード（オンライン復帰時に自動同期します）');
-    startOnlineRetry();
+    document.querySelectorAll('input[id^="r-"]').forEach(el=>{
+    el.addEventListener('input',updateVitalInputStatus);
+    el.addEventListener('change',updateVitalInputStatus);
+  });
+  startOnlineRetry();
     try{
       const d=localStorage.getItem('hrtrack_db_cache');
       if(d)DB=JSON.parse(d);
@@ -1335,57 +1847,42 @@ function startOnlineRetry(){
 }
 
 async function syncOnlineNow(showMessage=true){
+  refreshCalendarDate();
+  if(daySyncBusy)return;daySyncBusy=true;const syncRevision=dayRevision,syncPending=getPending();
   try{
     if(showMessage)setStatus('loading','オンライン接続を確認しています...');
     const res = await fetch('/api/data',{cache:'no-store'});
     if(!res.ok) throw new Error('HTTP '+res.status);
     const payload = await readApiJson(res);
-    DB    = payload.db    || {};
+    mergeRemoteDays(payload.db||{},syncRevision,syncPending);
     GOALS = {...DEFAULT_GOALS, ...(payload.goals||{})};
     await flushPending();
-    setStatus('ok','オンラインに復帰しました');
+    cacheDays();setStatus(getPending().length?'warn':'ok',getPending().length?'未同期の記録があります':'サーバーと同期しました');
     renderKPIs();renderAlerts();renderQuickVitals();renderTodayDashboard();renderRoutine();
     setTimeout(()=>setStatus('',''),2500);
   }catch{
     if(showMessage)setStatus('warn','まだオンライン接続できません。Cloudflareの公開URLで開いているか確認してください。');
-  }
+  }finally{daySyncBusy=false;refreshLoadedForms();refreshVisibleTrends();}
 }
 
 // 1日分をAPIへ保存（失敗時はキューへ積む）
 async function saveDay(dateStr){
-  const d = DB[dateStr]||{c:{},v:{}};
-  const payload = { date: dateStr, checks: d.c||{}, vitals: d.v||{} };
-  // localStorageキャッシュを常に更新（オフライン対応）
-  try{ localStorage.setItem('hrtrack_db_cache', JSON.stringify(DB)) }catch{}
-  try{
-    const res = await fetch('/api/day', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(payload)
-    });
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    setStatus('ok','オンライン保存しました');
-    setTimeout(()=>setStatus('',''),1200);
-  }catch{
-    addPending(payload);
-    setStatus('warn','保存キューに追加しました（次回接続時に自動送信）');
-    setTimeout(()=>setStatus('',''),3000);
-  }
+ const d=DB[dateStr]||{c:{},v:{}};dayChanges[dateStr]=++dayRevision;
+ addPending({date:dateStr,checks:d.c||{},vitals:d.v||{},revision:crypto.randomUUID()});cacheDays();
+ await flushPending();cacheDays();refreshVisibleTrends();
+ const pending=getPending().some(p=>p.date===dateStr);
+ setStatus(pending?'warn':'ok',pending?'端末に保存しました（サーバー未同期）':'オンライン保存しました');
+ return !pending;
 }
-
-// ペンディングキューをフラッシュ
 async function flushPending(){
-  const q = getPending();
-  if(!q.length) return;
-  const failed = [];
-  for(const p of q){
-    try{
-      const res = await fetch('/api/day',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
-      if(!res.ok) throw new Error();
-    }catch{ failed.push(p) }
+ if(dayFlushPromise){await dayFlushPromise;return;}
+ dayFlushPromise=(async()=>{
+  while(getPending().length){const p=getPending()[0];
+   try{const res=await fetch('/api/day',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});if(!res.ok)throw Error('HTTP '+res.status);const data=await readApiJson(res);if(data.ok!==true)throw Error('保存の確認ができません');}
+   catch{break;}
+   const left=getPending().filter(x=>!(x.date===p.date&&x.revision===p.revision));localStorage.setItem(PENDING_KEY,JSON.stringify(left));
   }
-  if(failed.length) localStorage.setItem(PENDING_KEY,JSON.stringify(failed));
-  else clearPending();
+ })();try{await dayFlushPromise;}finally{dayFlushPromise=null;}
 }
 
 // DB書き込みのラッパー（旧saveDB相当）
@@ -1429,7 +1926,9 @@ function addDaysStr(s,n){const d=parseDateLocal(s);if(!d)return '';d.setDate(d.g
 function daysBetweenInclusive(start,end){const a=parseDateLocal(start),b=parseDateLocal(end);if(!a||!b)return null;return Math.round((b-a)/86400000)+1}
 
 // ========== NAV ==========
-function sw(name){
+async function sw(name){
+  if(name==='meds' && !(await unlockMedicationPage()))return;
+  if(!(await persistBeforeNavigation()))return;
   const names=['today','record','meds','coach','settings','analysis','impact','sim','trends','history'];
   document.querySelectorAll('.nav-item').forEach((el,i)=>{
     el.classList.toggle('active',names[i]===name);
@@ -1437,13 +1936,13 @@ function sw(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   if(name==='today'){renderKPIs();renderAlerts();renderQuickVitals();renderTodayDashboard();renderRoutine()}
-  if(name==='record'){renderRec()}
+  if(name==='record'){renderRec();workoutRenderList()}
   if(name==='meds'){renderMedPage()}
   if(name==='analysis'){renderAnalysis()}
   if(name==='impact'){renderImpact()}
   if(name==='sim'){renderSim()}
   if(name==='coach'){renderCoach()}
-  if(name==='trends'){renderTrends()}
+  if(name==='trends'){renderTrends();workoutRenderTrends();renderMetricExplorer();workoutLoad();syncOnlineNow(false)}
   if(name==='history'){renderHistory()}
   if(name==='settings'){renderSettings()}
 }
@@ -1558,11 +2057,11 @@ function metricGoal(metric){
 }
 
 function metricLabel(metric){
-  return {ldl:'LDL',ua:'尿酸値',hba1c:'HbA1c',bp:'血圧',hb:'ヘモグロビン',ht:'ヘマトクリット',weight:'体重',sleep:'睡眠'}[metric] || metric;
+  return {ldl:'LDL',ua:'尿酸値',hba1c:'HbA1c',bp:'血圧',hb:'ヘモグロビン',ht:'ヘマトクリット',weight:'体重',vis:'内臓脂肪',sleep:'睡眠'}[metric] || metric;
 }
 
 function metricColor(metric){
-  return {ldl:'#c96a2a',ua:'#b07820',hba1c:'#c0392b',bp:'#2563a8',hb:'#983b59',ht:'#5c4e91',weight:'#2a7a4b',sleep:'#7c5cbf'}[metric] || 'var(--accent)';
+  return {ldl:'#c96a2a',ua:'#b07820',hba1c:'#c0392b',bp:'#2563a8',hb:'#983b59',ht:'#5c4e91',weight:'#2a7a4b',vis:'#b07820',sleep:'#7c5cbf'}[metric] || 'var(--accent)';
 }
 
 function metricUrgency(metric){
@@ -1587,7 +2086,7 @@ function metricUrgency(metric){
 
 function getMetricScores(){
   const c=today().c||{};
-  const metrics=['ldl','ua','hba1c','bp','hb','ht','weight'];
+  const metrics=['ldl','ua','hba1c','bp','hb','ht','weight','vis'];
   return metrics.map(metric=>{
     const rel=ROUTINES.filter(r=>r.affects[metric]);
     const target=rel.reduce((s,r)=>s+(r.affects[metric]||0),0);
@@ -1599,7 +2098,7 @@ function getMetricScores(){
 
 function getPriorityItems(limit=5){
   const c=today().c||{};
-  return ROUTINES.filter(r=>!c[r.id]).map(r=>{
+  return ROUTINES.filter(r=>!r.trackingOnly && !c[r.id]).map(r=>{
     const weighted=Object.entries(r.affects||{}).reduce((sum,[metric,points])=>{
       return sum + points * metricUrgency(metric);
     },0);
@@ -1797,8 +2296,9 @@ function renderMetricRoutines(){
   if(!el)return;
   const c=today().c||{};
   const metrics=[
-    {key:'ldl',label:'LDL',goalKey:'ldl',unit:'mg/dl',focus:'脂質・食物繊維・有酸素運動'},
+    {key:'vis',label:'内臓脂肪',goalKey:'vis',unit:'',focus:'夜の余剰カロリー・食後歩行・主食量・筋肉維持'},
     {key:'ua',label:'尿酸値',goalKey:'ua',unit:'',focus:'水分・飲酒・尿酸排出'},
+    {key:'ldl',label:'LDL',goalKey:'ldl',unit:'mg/dl',focus:'脂質・食物繊維・有酸素運動'},
     {key:'hba1c',label:'HbA1c',goalKey:'hba1c',unit:'%',focus:'食後血糖・間食・筋肉活動'},
     {key:'bp',label:'血圧',goalKey:'sbp',unit:'mmHg',focus:'測定・水分・運動・睡眠'},
     {key:'hb',label:'ヘモグロビン Hb',goalKey:'hb',unit:'g/dL',focus:'酸素を運ぶ主成分・鉄・たんぱく質'},
@@ -1860,7 +2360,7 @@ function renderDayDiagnosis(){
   if(!el)return;
   const scores=getMetricScores();
   const weak=scores.filter(s=>s.pct<60).sort((a,b)=>a.pct-b.pct).slice(0,2);
-  const worse=['ldl','ua','hba1c','sbp','wt'].map(k=>{
+  const worse=['ldl','ua','hba1c','sbp','wt','vis'].map(k=>{
     const val=getLatestVal(k);
     const prev=getPrevVal(k);
     if(val==null || prev==null)return null;
@@ -1875,167 +2375,58 @@ function renderDayDiagnosis(){
   const numericNeeds=[];
   if((v.steps||0)<(GOALS.steps||10000)) numericNeeds.push(`歩数あと${Math.max(0,(GOALS.steps||10000)-(v.steps||0)).toLocaleString()}歩`);
   if((v.water_ml||0)<(GOALS.water_ml||1500)) numericNeeds.push(`水分あと${Math.max(0,(GOALS.water_ml||1500)-(v.water_ml||0))}ml`);
-  if(v.slp!=null && v.slp<(GOALS.slp||7)) numericNeeds.push(`睡眠あと${((GOALS.slp||7)-v.slp).toFixed(1)}h`);
+  if(v.slp!=null && v.slp<(GOALS.slp||7)) numericNeeds.push(`実睡眠あと${((GOALS.slp||7)-v.slp).toFixed(1)}h`);
+  if(v.bed_time!=null && v.bed_time<(GOALS.bed_time||7)) numericNeeds.push(`床上時間あと${((GOALS.bed_time||7)-v.bed_time).toFixed(1)}h`);
   const numText=numericNeeds.length?`数値目標の不足: ${numericNeeds.join('、')}。`:'歩数・水分などの数値目標は順調です。';
   el.innerHTML=`<strong>今日の集計：</strong>${weakText} ${numText} ${worseText} ${nextText}`;
 }
 
+// 朝のローイング。実績はv.rowingに保存し、既存の達成率へ加点しない。
+const ROWING_PLANS={A:{label:'A：インターバル（主治医確認後）',note:'30秒の負荷区間＋60秒の軽い漕ぎを5〜6本。全力や特定の心拍数を追わない。'},B:{label:'B：一定ペース（基本の選択肢）',note:'会話できる、無理のない一定ペース。相談のテンポ走より控えめな強度から。'},C:{label:'C：軽い回復運動（10〜15分）',note:'午後の気分転換などに。呼吸が乱れない程度で軽く。'},rest:{label:'休養・見送り',note:'休むことも予定の一部。未実施分の埋め合わせや追い込みは不要。'}};
+const ROWING_CHECKS=[['prepare','朝の準備','睡眠・体調と処方どおりの服薬、水分・換気を確認'],['light','運動後','整理運動と、無理のない範囲で朝の自然光'],['focus','仕事・学習','最重要タスクを1つ選び、取り組む時間を確保']];
+function rowingEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rowingDay(date=todayStr){return DB[date]?.v?.rowing||{sessions:[],checks:{}}}
+function ensureRowingDay(){const d=today();d.v??={};d.v.rowing??={sessions:[],checks:{}};d.v.rowing.sessions??=[];d.v.rowing.checks??={};return d.v.rowing}
+function rowingPhases(plan,rounds=5,recovery=10){
+ if(plan==='A')return [{name:'準備運動',seconds:180,desc:'軽い漕ぎで徐々に。必要なら延長。'},...Array.from({length:rounds},(_,i)=>[{name:`負荷区間 ${i+1}`,seconds:30,desc:'強度は確認済みの範囲。息を止めない。'},{name:`軽い漕ぎ ${i+1}`,seconds:60,desc:'無理なく呼吸を整える。'}]).flat(),{name:'整理運動',seconds:180,desc:'十分にペースを落とす。必要なら延長。'}];
+ if(plan==='B')return [{name:'準備運動',seconds:180,desc:'軽い漕ぎで徐々に。必要なら延長。'},{name:'一定ペース',seconds:900,desc:'会話できる程度。数値や色に合わせて無理に上げない。'},{name:'整理運動',seconds:120,desc:'落ち着くまで延長してよい。'}];
+ if(plan==='C')return [{name:'軽い漕ぎ・歩行など',seconds:recovery*60,desc:'午後の追加は追い込まず、無理のない回復運動。'}];
+ return [];
+}
+function rowingMinutes(plan,rounds=5,recovery=10){return rowingPhases(plan,rounds,recovery).reduce((n,p)=>n+p.seconds,0)/60}
+function rowingWeekSummary(){const dates=getCurrentWeekDates(),sessions=dates.flatMap(date=>(rowingDay(date).sessions||[]).map(s=>({...s,date}))),complete=sessions.filter(s=>['completed','stopped'].includes(s.status)&&s.plan!=='rest'&&s.minutes>0),legacy=dates.filter(d=>DB[d]?.c?.ergometer_15&&!complete.some(s=>s.date===d));return {days:new Set([...complete.map(s=>s.date),...legacy]).size,sessions:complete.length,minutes:complete.reduce((n,s)=>n+(s.minutes||0),0),intervalDays:new Set(complete.filter(s=>s.plan==='A').map(s=>s.date)).size,legacyDays:legacy.length}}
 function renderErgometer(){
-  const el=document.getElementById('ergometer-body');
-  if(!el)return;
-  const weekDates=getCurrentWeekDates();
-  const doneDates=weekDates.filter(date=>!!DB[date]?.c?.ergometer_15);
-  const checked=!!today().c.ergometer_15;
-  const pct=Math.min(100,Math.round(doneDates.length/ERGOMETER_WEEK_TARGET*100));
-  el.innerHTML=`<div class="ergometer-card">
-    <div class="ergometer-head">
-      <div>
-        <div class="ergometer-title">エルゴメーター補助ノルマ</div>
-        <div class="quick-note">週3回。雨・歩数不足・座り時間が長い日に、歩数ノルマへの上乗せではなく代替として使います。</div>
-      </div>
-      <div class="ergometer-count">${doneDates.length}/${ERGOMETER_WEEK_TARGET}回</div>
-    </div>
-    <div class="ergometer-plan">
-      <div class="ergometer-step"><b>0〜3分</b><span>軽い負荷でウォームアップ</span></div>
-      <div class="ergometer-step"><b>3〜12分</b><span>会話はできるが歌うのは難しい程度</span></div>
-      <div class="ergometer-step"><b>12〜15分</b><span>軽い負荷でクールダウン</span></div>
-    </div>
-    <div class="progress" style="margin-bottom:12px"><div class="progress-fill" style="width:${pct}%;background:#287c87"></div></div>
-    <button type="button" class="check-item ergometer-toggle ${checked?'checked':''}" onclick="toggleErgometer()" style="width:100%;text-align:left">
-      <span class="checkbox">${checked?'✓':''}</span>
-      <span><strong>今日15分実施</strong><small>${checked?'記録済みです':'実施したらチェック'}</small></span>
-    </button>
-    <div class="quick-note" style="margin-top:10px">胸痛、強い息切れ、めまい、動悸があれば中止してください。治療中の場合は運動強度を医師に確認してください。</div>
-  </div>`;
+ const el=document.getElementById('ergometer-body');if(!el)return;const rd=rowingDay(),week=rowingWeekSummary();
+ el.innerHTML=`<section class="ergometer-card rowing-card" aria-labelledby="rowing-title">
+ <div class="ergometer-head"><div><div class="ergometer-title" id="rowing-title">🚣 朝のローイングと、その後の集中時間</div><div class="quick-note">散歩に代わる室内運動の選択肢。A・B・回復・休養を体調に合わせて選び、実施後に記録します。</div></div><div class="ergometer-count">今週 ${week.days}日</div></div>
+ <div class="rowing-week">実施 ${week.sessions}件 · 実時間 ${week.minutes.toFixed(1).replace('.0','')}分 · A実施 ${week.intervalDays}日${week.legacyDays?` · 旧15分チェック ${week.legacyDays}日も日数に含む`:''}</div>
+ <div class="rowing-controls"><div class="form-group"><label for="rowing-plan">今日の選択</label><select id="rowing-plan" onchange="updateRowingPlan()">${Object.entries(ROWING_PLANS).map(([k,p])=>`<option value="${k}"${k===(rd.lastPlan||'B')?' selected':''}>${p.label}</option>`).join('')}</select></div><div class="form-group"><label for="rowing-rounds">Aの本数（相談案）</label><select id="rowing-rounds" onchange="updateRowingPlan()"><option value="5">5本</option><option value="6">6本</option></select></div><div class="form-group"><label for="rowing-recovery">Cの実施枠</label><select id="rowing-recovery" onchange="updateRowingPlan()"><option value="10">10分</option><option value="15">15分</option></select></div></div>
+ <div id="rowing-plan-body"></div>
+ <details class="rowing-details"><summary>朝の流れと、テレワーク・出社日の時間割（例）</summary><div class="rowing-controls"><div class="form-group"><label for="rowing-duty">勤務パターン</label><select id="rowing-duty" onchange="updateRowingSchedule()"><option value="remote">テレワーク（9:00開始の例）</option><option value="office">出社（7:45出発の例）</option></select></div></div><div id="rowing-schedule"></div><p class="quick-note">固定の起床時刻や成果保証ではありません。睡眠・服薬を優先し、最重要タスクは60〜90分を目安に無理なく。朝食や糖質を一律に抜く指示はしません。</p></details>
+ <div class="rowing-checks">${ROWING_CHECKS.map(([id,time,label])=>`<button type="button" class="check-item ${rd.checks?.[id]?'checked':''}" onclick="toggleRowingCheck('${id}')" aria-pressed="${!!rd.checks?.[id]}"><span class="checkbox">${rd.checks?.[id]?'✓':''}</span><span><small>${time}</small><br>${label}</span></button>`).join('')}</div>
+ <details class="rowing-details" id="rowing-log-details"><summary>実施結果を記録（Huaweiウォッチは手入力）</summary><form id="rowing-log-form" onsubmit="saveRowingSession(event)"><div class="rowing-controls"><div class="form-group"><label for="rowing-status">実施状況</label><select id="rowing-status" onchange="updateRowingLogState()"><option value="completed">選んだ運動を実施</option><option value="stopped">途中で中止</option><option value="rest">休養・見送り</option></select></div><div class="form-group"><label for="rowing-time">時刻（日本時間）</label><input id="rowing-time" type="time" required></div><div class="form-group"><label for="rowing-minutes">実際の運動時間（分）</label><input id="rowing-minutes" type="number" min="0" max="240" step="0.1" placeholder="未入力"></div></div><div class="rowing-controls"><div class="form-group"><label for="rowing-avg">平均心拍（bpm・任意）</label><input id="rowing-avg" type="number" min="30" max="250" step="1" placeholder="未測定"></div><div class="form-group"><label for="rowing-max">最大心拍（bpm・任意）</label><input id="rowing-max" type="number" min="30" max="250" step="1" placeholder="未測定"></div><div class="form-group"><label for="rowing-rpe">きつさ（0〜10・任意）</label><input id="rowing-rpe" type="number" min="0" max="10" step="1" placeholder="0=なし、10=最大"></div></div><div class="form-group"><label for="rowing-note">体調・中止理由・確認した強度など（任意）</label><textarea id="rowing-note" maxlength="500" rows="2" placeholder="前兆、眠気、運動後の集中感など。記録は安全性の承認ではありません。"></textarea></div><button class="btn btn-primary" id="rowing-save-btn" type="submit">実施結果を保存</button><span id="rowing-save-msg" role="status" aria-live="polite" class="quick-note"></span></form></details>
+ <p class="quick-note">Huawei画像・筋トレなどの詳細記録は「数値を記録」の運動・ワークアウト欄へ。同じ運動を両方に登録しないでください。</p><button type="button" class="btn btn-ghost" onclick="sw('record')">画像・ワークアウトを記録</button><div id="rowing-records"></div>
+ <details class="rowing-details"><summary>強度・心拍・体調について</summary><div class="quick-note">Aは高強度を含む相談案です。治療中の方は発作の状況や服薬も含め、主治医に可否と強度を確認してください。寝不足・前兆や意識の途切れ・胸痛・めまいなどがある日は実施せず、症状に応じ医療機関へ。強い症状・急変時は119。<br>140〜150bpmやHuaweiのゲージ色を安全基準に設定しません。年齢からの最大心拍推定は個人の上限を保証せず、短い区間では心拍表示も遅れます。BDNF量・脳の改善度・5分後の心拍から自律神経の正常性は判定しません。<br>準備・整理運動の3分／2分は相談で使った時間割で、十分さを保証しません。必要なら延長します。高強度を複数回行うよう促さず、午後の追加は軽い回復運動や休養を選べます。</div><p class="quick-note"><a href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates" target="_blank" rel="noopener noreferrer">AHA：目標心拍の個人差</a> · <a href="https://www.epilepsy.com/preparedness-safety/staying-safe/exercise-sports" target="_blank" rel="noopener noreferrer">Epilepsy Foundation：運動の安全対策</a></p></details>
+ <p class="quick-note">ローイングは歩数へ換算せず、同じ運動を室内バイクとして重複記録しません。新しい記録を従来の達成率・検査値の改善点へ加点しません。</p></section>`;
+ document.getElementById('rowing-rounds').value=String(rd.rounds===6?6:5);document.getElementById('rowing-recovery').value=String(rd.recovery===15?15:10);document.getElementById('rowing-duty').value=rd.duty==='office'?'office':'remote';document.getElementById('rowing-time').value=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});updateRowingPlan();updateRowingSchedule();renderRowingRecords();
 }
-
-async function toggleErgometer(){
-  const d=today();
-  d.c.ergometer_15=!d.c.ergometer_15;
-  await saveDay(todayStr);
-  renderErgometer();
-  renderDayDiagnosis();
+function updateRowingPlan(){const $=id=>document.getElementById(id),p=$('rowing-plan').value,rounds=Number($('rowing-rounds').value),recovery=Number($('rowing-recovery').value),doneA=(rowingDay().sessions||[]).some(s=>s.plan==='A'&&['completed','stopped'].includes(s.status)&&s.minutes>0);$('rowing-rounds').disabled=p!=='A';$('rowing-recovery').disabled=p!=='C';$('rowing-plan-body').innerHTML=`<div class="rowing-plan-title">${ROWING_PLANS[p].label}<strong>${p==='rest'?'休養':rowingMinutes(p,rounds,recovery)+'分（相談の時間配分）'}</strong></div><div class="quick-note">${ROWING_PLANS[p].note}</div>${p==='A'?`<div class="rowing-caution">高強度は主治医確認後の選択肢。毎日や複数回の実施をノルマにしません。${doneA?'今日はAの記録があります。追加の追い込みは避け、回復運動や休養を検討してください。':''}</div>`:''}<div class="rowing-phases">${rowingPhases(p,rounds,recovery).map(s=>`<div><b>${s.name} · ${s.seconds>=60?s.seconds/60+'分':s.seconds+'秒'}</b><span>${s.desc}</span></div>`).join('')}</div>`;if(p==='rest')$('rowing-status').value='rest';else if($('rowing-status').value==='rest')$('rowing-status').value='completed';updateRowingLogState()}
+function updateRowingLogState(){const rest=document.getElementById('rowing-status').value==='rest';for(const id of ['rowing-minutes','rowing-avg','rowing-max','rowing-rpe'])document.getElementById(id).disabled=rest;document.getElementById('rowing-minutes').required=!rest}
+function updateRowingSchedule(){const office=document.getElementById('rowing-duty').value==='office',rows=office?[['6:00','起床・水分・換気・自然光'],['6:05','肩・股関節を軽く動かし、ウォッチ準備'],['6:10','A／B／回復／休養から選択（Aは確認後）'],['運動後','十分に整理運動・身支度・朝食'],['7:45','出発の例。余裕がなければ運動を短縮・見送り'],['9:00〜10:30','最重要タスクへ（可能な範囲）']]:[['6:30','起床・水分・換気・自然光'],['6:35','肩・股関節を軽く動かし、ウォッチ準備'],['6:40','Bは20分の相談枠。必要なら前後を延長'],['運動後','十分に整理運動・光・身支度・朝食'],['8:30','最重要タスクを1つ選んで準備'],['9:00〜10:30','仕事・学習へ（可能な範囲）']];document.getElementById('rowing-schedule').innerHTML=rows.map(([t,l])=>`<div class="rowing-schedule-row"><b>${t}</b><span>${l}</span></div>`).join('')}
+async function toggleRowingCheck(key){if(!ROWING_CHECKS.some(([id])=>id===key))return;const rd=ensureRowingDay();rd.checks[key]=!rd.checks[key];await saveDay(todayStr);renderErgometer()}
+let rowingSaving=false;
+async function saveRowingSession(event){event.preventDefault();if(rowingSaving)return;const $=id=>document.getElementById(id),msg=$('rowing-save-msg'),plan=$('rowing-plan').value,status=$('rowing-status').value,time=$('rowing-time').value,minutes=status==='rest'?0:Number($('rowing-minutes').value),avg=status==='rest'||$('rowing-avg').value===''?null:Number($('rowing-avg').value),max=status==='rest'||$('rowing-max').value===''?null:Number($('rowing-max').value),rpe=status==='rest'||$('rowing-rpe').value===''?null:Number($('rowing-rpe').value);
+ if(!ROWING_PLANS[plan]||!['completed','stopped','rest'].includes(status)||!/^\d{2}:\d{2}$/.test(time)||!Number.isFinite(minutes)||minutes<0||minutes>240||status==='completed'&&minutes===0||status==='stopped'&&$('rowing-minutes').value===''){msg.textContent='選択・時刻・実際の運動時間を確認してください。';return}
+ if([avg,max].some(n=>n!==null&&(!Number.isInteger(n)||n<30||n>250))||rpe!==null&&(!Number.isInteger(rpe)||rpe<0||rpe>10)||avg!==null&&max!==null&&avg>max){msg.textContent='心拍ときつさを確認してください。最大心拍は平均以上にしてください。';return}
+ const now=new Date(),nowTime=now.toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});if(time>nowTime){msg.textContent='未来の実施時刻は保存できません。';return}
+ const rd=ensureRowingDay(),session={id:globalThis.crypto?.randomUUID?.()||('row-'+Date.now()+'-'+Math.random().toString(36).slice(2)),plan:status==='rest'?'rest':plan,status,time,minutes,avgHr:avg,maxHr:max,rpe,note:$('rowing-note').value.trim(),rounds:plan==='A'?Number($('rowing-rounds').value):null,recordedAt:now.toISOString()};rd.lastPlan=plan;rd.rounds=Number($('rowing-rounds').value);rd.recovery=Number($('rowing-recovery').value);rd.duty=$('rowing-duty').value;rd.sessions.push(session);rowingSaving=true;$('rowing-save-btn').disabled=true;
+ try{await saveDay(todayStr);renderErgometer();document.getElementById('rowing-log-details').open=true;document.getElementById('rowing-save-msg').textContent='端末に記録しました。オンライン保存状況は画面のステータスで確認してください。'}catch(error){msg.textContent='保存を完了できませんでした。記録は画面上に残しています。'}finally{rowingSaving=false;const b=document.getElementById('rowing-save-btn');if(b)b.disabled=false}
 }
-
-function getCareerStudyStage(){
-  const progress=getCareerProgress();
-  if(progress.lectureEnd<169)return {label:'講義1周目',focus:`総合講義169本のうち${progress.lectureEnd}本完了。1日2本で9月末までの完走を目指す`};
-  if(todayStr<'2027-01-01')return {label:'問題演習期',focus:'過去問上巻・下巻を分野別に解き、正答率70%以上を安定させる'};
-  return {label:'2027年試験対策期',focus:'過去問を時間内に解き、誤答分野を繰り返す'};
-}
-
-function getCareerProgress(){
-  const dates=Object.keys(DB).sort().reverse();
-  for(const date of dates){
-    const value=Number(DB[date]?.v?.careerLectureEnd);
-    if(Number.isFinite(value))return {lectureEnd:Math.max(0,Math.min(169,value)),date};
-  }
-  return {lectureEnd:0,date:null};
-}
-
-function getCareerStudyTasks(){
-  const progress=getCareerProgress();
-  if(progress.lectureEnd>=169){
-    return [
-      {id:'career_survey_theory',time:'15分',label:'弱点分野の総合講義・テキストを再確認',target:'弱点を1テーマ潰す'},
-      {id:'career_survey_text',time:'10分',label:'文書問題・法規を確認',target:'「3時間で押さえる文書問題」から1テーマ'},
-      {id:'career_survey_questions',time:'30分',label:'過去問題を時間を測って解く',target:'14問、正答率70%以上'},
-      {id:'career_error_log',time:'5分',label:'間違い直し',target:'誤答原因を分類して翌日の復習対象にする'}
-    ];
-  }
-  const start=progress.lectureEnd+1;
-  const end=Math.min(169,start+1);
-  const range=start===end?String(start).padStart(3,'0'):`${String(start).padStart(3,'0')}〜${String(end).padStart(3,'0')}`;
-  return CAREER_STUDY_TASKS.map(task=>task.id==='career_survey_theory'
-    ? {...task,label:'測量士補の総合講義動画',target:`次に視聴：L24総合講義 ${range}（${end-start+1}本）`}
-    : task);
-}
-
-function careerDayComplete(date){
-  const checks=DB[date]?.c||{};
-  return CAREER_STUDY_TASKS.every(task=>!!checks[task.id]);
-}
-
-function renderCareerStudy(){
-  const el=document.getElementById('career-study-body');
-  if(!el)return;
-  const checks=today().c||{};
-  const weekDates=getCurrentWeekDates();
-  const studyDays=weekDates.filter(careerDayComplete);
-  const tasks=getCareerStudyTasks();
-  const progress=getCareerProgress();
-  const done=tasks.filter(task=>checks[task.id]).length;
-  const pct=Math.round(done/tasks.length*100);
-  const stage=getCareerStudyStage();
-  const rows=tasks.map(task=>{
-    const checked=!!checks[task.id];
-    return `<div class="check-item${checked?' checked':''}" onclick="toggleCareerStudy('${task.id}')">
-      <div class="checkbox">${checked?'<span class="check-mark">✓</span>':''}</div>
-      <div class="item-body">
-        <div class="item-title">${task.label}</div>
-        <div class="item-why">成果：${task.target}</div>
-      </div>
-      <div class="career-task-time">${task.time}</div>
-    </div>`;
-  }).join('');
-  el.innerHTML=`<div class="career-card">
-    <div class="career-head">
-      <div>
-        <div class="career-title">60歳定年を見据えたセカンドキャリア学習</div>
-        <div class="career-stage">${stage.label}：${stage.focus}</div>
-      </div>
-      <div class="career-count">${done}/${tasks.length}</div>
-    </div>
-    <div class="quick-note">毎日60分。手元の講義169本（約24.4時間）、総合講義テキスト、2024過去問上・下巻を主教材に固定します。</div>
-    <div class="career-roadmap">
-      <div class="career-roadmap-item"><b>現在〜2026年9月末</b><span>講義001〜169と対応テキストを1周</span></div>
-      <div class="career-roadmap-item"><b>2026年10〜12月</b><span>過去問上・下巻、文書問題、弱点講義の再視聴</span></div>
-      <div class="career-roadmap-item"><b>2027年1月〜試験</b><span>年度別28問演習・時間配分・正答率75%を安定</span></div>
-    </div>
-    <div class="career-progress-row">
-      <div class="form-group"><label>総合講義の完了番号（0〜169）</label><input type="number" min="0" max="169" id="career-lecture-progress" value="${progress.lectureEnd}"></div>
-      <button type="button" class="btn btn-ghost" onclick="saveCareerProgress()">進捗を保存</button>
-      <span id="career-progress-msg" class="quick-note"></span>
-    </div>
-    <div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--text2);margin-bottom:6px">
-      <span>今日 ${pct}%</span><span>今週 ${studyDays.length}/7日</span>
-    </div>
-    <div class="progress" style="margin-bottom:10px"><div class="progress-fill" style="width:${pct}%;background:#3f6b45"></div></div>
-    ${rows}
-    <details class="quick-details" style="margin:10px 0 0">
-      <summary>使用教材と後回しにする教材</summary>
-      <div class="quick-details-body career-materials">
-        <b>今使う：</b>「測量士補」フォルダのL24総合講義001〜169、「測量士補試験テキスト総合講義.pdf」、「測量士補試験2024過去問上巻・下巻」、「3時間で押さえる文書問題」。<br>
-        <b>測量士補合格後：</b>土地家屋調査士 民法動画163本、不動産登記法・調査士法、択一過去問、土地・建物の記述、複素数計算の順に進めます。今は調査士教材を広げません。
-      </div>
-    </details>
-    <div class="quick-note" style="margin-top:8px">週1回は新規講義を止め、過去問28問または90分の総復習に置き換えます。疲労が強い日は、過去問10問と誤答1問の復習を最低ラインにします。</div>
-  </div>`;
-}
-
-async function saveCareerProgress(){
-  const input=document.getElementById('career-lecture-progress');
-  const msg=document.getElementById('career-progress-msg');
-  const value=Math.max(0,Math.min(169,parseInt(input?.value||0)));
-  const d=today();
-  if(!d.v)d.v={};
-  d.v.careerLectureEnd=value;
-  await saveDay(todayStr);
-  renderCareerStudy();
-  const nextMsg=document.getElementById('career-progress-msg');
-  if(nextMsg){
-    nextMsg.textContent=`${value}番まで保存しました`;
-    setTimeout(()=>nextMsg.textContent='',3000);
-  }
-}
-
-async function toggleCareerStudy(id){
-  if(!CAREER_STUDY_TASKS.some(task=>task.id===id))return;
-  const checks=today().c;
-  checks[id]=!checks[id];
-  await saveDay(todayStr);
-  renderCareerStudy();
-}
+function renderRowingRecords(){const sessions=rowingDay().sessions||[];document.getElementById('rowing-records').innerHTML=`<details class="rowing-details"${sessions.length?' open':''}><summary>今日の実施記録（${sessions.length}件）</summary>${sessions.length?sessions.slice().reverse().map((s,i)=>`<div class="rowing-record"><div><strong>${rowingEscape(s.time)} · ${rowingEscape(ROWING_PLANS[s.plan]?.label||s.plan)} · ${s.status==='rest'?'休養':s.status==='stopped'?'途中中止':'実施済み'}</strong><div class="quick-note">${rowingEscape(s.minutes)}分${s.avgHr==null?'':' / 平均 '+rowingEscape(s.avgHr)+'bpm'}${s.maxHr==null?'':' / 最大 '+rowingEscape(s.maxHr)+'bpm'}${s.rpe==null?'':' / きつさ '+rowingEscape(s.rpe)+'/10'}${s.note?'<br>'+rowingEscape(s.note):''}</div></div><button type="button" class="btn btn-ghost" onclick="deleteRowingSessionAt(${sessions.length-1-i})" aria-label="このローイング記録を削除">削除</button></div>`).join(''):'<p class="quick-note">未記録です。実施・途中中止・休養をそのまま残せます。</p>'}</details>`}
+async function deleteRowingSessionAt(index){if(!Number.isInteger(index)||index<0)return;const session=rowingDay().sessions?.[index];if(session)await deleteRowingSession(session.id)}
+let rowingUndo=null;
+async function deleteRowingSession(id){const rd=ensureRowingDay(),index=rd.sessions.findIndex(s=>s.id===id);if(index<0)return;rowingUndo={date:todayStr,session:rd.sessions[index],index};rd.sessions.splice(index,1);await saveDay(todayStr);renderErgometer();document.getElementById('rowing-records').insertAdjacentHTML('afterbegin','<button type="button" class="btn btn-ghost" onclick="undoRowingDelete()">直前の削除を元に戻す</button>')}
+async function undoRowingDelete(){if(!rowingUndo||rowingUndo.date!==todayStr)return;const rd=ensureRowingDay();rd.sessions.splice(rowingUndo.index,0,rowingUndo.session);rowingUndo=null;await saveDay(todayStr);renderErgometer()}
 
 function renderTodayDashboard(){
   renderDailyScore();
@@ -2043,9 +2434,61 @@ function renderTodayDashboard(){
   renderTimeSummary();
   renderErgometer();
   renderMetricRoutines();
-  renderCareerStudy();
+  renderUaVisceralPlan();
   renderOfficePlan();
   renderDayDiagnosis();
+}
+
+
+function renderUaVisceralPlan(){
+  const el=document.getElementById('ua-fat-plan-body');
+  if(!el)return;
+  const v=today().v||{};
+  const latestUa=getLatestVal('ua');
+  const latestVis=getLatestVal('vis') ?? v.vis;
+  const latestWaist=getLatestVal('waist') ?? v.waist;
+  const latestWt=getLatestVal('wt') ?? v.wt;
+  const c=today().c||{};
+  const planIds=['water_01','water_02','water_03','water_04','water_05','water_06','water_07','water_08','water_09','water_10','ua_urine_color','no_sugary_drinks','vis_breakfast_protein','vis_lunch_carb_half','postmeal_easy_walk','vis_evening_walk','indoor_bike_visceral_15','light_din','vis_no_late_carbs','no_alc','sleep7'];
+  const done=planIds.filter(id=>c[id]).length;
+  const pct=Math.round(done/planIds.length*100);
+  const next=UA_VISCERAL_MILESTONES.find(m=>{
+    const uaOk=latestUa!=null && latestUa<=Number(m.ua);
+    const visOk=latestVis!=null && latestVis<=Number(String(m.visceral).split('〜')[0]);
+    return !(uaOk&&visOk);
+  }) || UA_VISCERAL_MILESTONES[UA_VISCERAL_MILESTONES.length-1];
+  const currentLine=[
+    latestUa!=null?`尿酸 ${latestUa}`:'尿酸 未入力',
+    latestVis!=null?`内臓脂肪 ${latestVis}`:'内臓脂肪 未入力',
+    latestWt!=null?`体重 ${latestWt}kg`:'体重 未入力',
+    latestWaist!=null?`腹囲 ${latestWaist}cm`:'腹囲 未入力'
+  ].join(' / ');
+  el.innerHTML=`<section class="metric-routine-section">
+    <div class="metric-routine-head">
+      <div>
+        <div class="metric-routine-title">内臓脂肪 重点 3か月マイルストーン</div>
+        <div class="metric-routine-note">情報提供用の目安です。痛風発作の前兆、腎機能低下、服薬中の場合は医師に確認してください。</div>
+      </div>
+      <div class="metric-routine-badge">今日の達成 ${done}/${planIds.length} ${pct}%</div>
+    </div>
+    <div class="metric-score" style="margin-bottom:12px">
+      <div class="metric-score-row">
+        <div class="metric-score-name">現在値</div>
+        <div class="metric-score-val">${currentLine}</div>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${pct>=80?'var(--ok)':pct>=50?'var(--warn)':'var(--danger)'}"></div></div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-top:8px">
+        次の焦点: ${next.month}か月目 / 尿酸 ${next.ua}mg/dL目安 / 内臓脂肪 ${next.visceral}目安。${next.focus}
+      </div>
+    </div>
+    <div class="metric-routine-grid">
+      ${UA_VISCERAL_MILESTONES.map(m=>`<div class="metric-routine-card">
+        <div class="metric-routine-card-head"><div class="metric-name">${m.month}か月目</div><div class="metric-percent">尿酸 ${m.ua}</div></div>
+        <div class="metric-focus">内臓脂肪 ${m.visceral} / 体重 ${m.weight} / 腹囲 ${m.waist}</div>
+        <div class="metric-item">${m.focus}</div>
+      </div>`).join('')}
+    </div>
+  </section>`;
 }
 
 function renderStepIncrement(){
@@ -2146,7 +2589,7 @@ function renderRoutine(){
     let html=`<div class="routine-group"><div class="group-header"><div class="group-label" style="color:${ci.color}">${ci.label}</div><div class="group-count">${doneN}/${items.length}</div></div>`;
     items.forEach(r=>{
       const chk=!!c[r.id];
-      const tagHtml=r.tags.map(t=>`<span class="tag tag-${t}">${{ldl:'LDL',ua:'尿酸',hba1c:'HbA1c',bp:'血圧',hb:'Hb',ht:'Ht',weight:'体重',sleep:'睡眠'}[t]||t}</span>`).join('');
+      const tagHtml=r.tags.map(t=>`<span class="tag tag-${t}">${{ldl:'LDL',ua:'尿酸',hba1c:'HbA1c',bp:'血圧',hb:'Hb',ht:'Ht',weight:'体重',vis:'内臓脂肪',sleep:'睡眠'}[t]||t}</span>`).join('');
       const detailHtml=Array.isArray(r.detailPlan)?`<div class="routine-detail-plan">${r.detailPlan.map(([step,text])=>`
         <div class="routine-detail-row"><div class="routine-detail-step">${step}</div><div>${text}</div></div>
       `).join('')}</div>`:'';
@@ -2158,7 +2601,7 @@ function renderRoutine(){
           ${detailHtml}
           <div class="item-meta">
             <span class="score-pill">目標 ${ACTIVITY_TARGETS[r.id]||'今日中'}</span>
-            <span class="score-pill">改善 ${Object.values(r.affects||{}).reduce((s,v)=>s+v,0)}点</span>
+            <span class="score-pill">${r.trackingOnly?'生活管理の記録':`改善 ${Object.values(r.affects||{}).reduce((s,v)=>s+v,0)}点`}</span>
           </div>
           <div class="tags">${tagHtml}</div>
         </div>
@@ -2170,24 +2613,28 @@ function renderRoutine(){
 }
 
 function renderQuickVitals(){
+  if(QUICK_FIELDS.some(k=>{const el=document.getElementById('q-'+k);return el&&quickBaseline[k]!=null&&el.value!==quickBaseline[k]}))return;
   const v=(today()&&today().v)||{};
   QUICK_FIELDS.forEach(k=>{
     const el=document.getElementById('q-'+k);
-    if(el)el.value=vitalValue(v,k)!=null?vitalValue(v,k):'';
+    if(el){el.value=vitalValue(v,k)!=null?vitalValue(v,k):'';quickBaseline[k]=el.value;}
   });
 }
 
 async function saveQuickVitals(){
   const d=today();
   if(!d.v)d.v={};
+  const updates={...d.v};
   QUICK_FIELDS.forEach(k=>{
-    const el=document.getElementById('q-'+k);
-    if(el&&el.value!=='')d.v[k]=parseFloat(el.value);
+    const el=document.getElementById('q-'+k);if(!el||el.value===quickBaseline[k])return;
+    const target=k==='sbp'?'sbp_am':k==='dbp'?'dbp_am':k;
+    if(el.value.trim()===''){delete updates[target];if(k==='sbp'||k==='dbp')delete updates[k];}
+    else {const n=Number(el.value);if(!Number.isFinite(n))throw Error('数値を確認してください：'+k);updates[target]=n;}
   });
+  d.v=updates;
+  QUICK_FIELDS.forEach(k=>{const el=document.getElementById('q-'+k);if(el)quickBaseline[k]=el.value;});
   await saveDay(todayStr);
-  renderKPIs();
-  renderAlerts();
-  renderTodayDashboard();
+  renderKPIs();renderAlerts();renderTodayDashboard();
   const msg=document.getElementById('quick-save-msg');
   if(msg){
     const v=d.v||{};
@@ -2201,6 +2648,7 @@ async function saveQuickVitals(){
 async function tog(id){
   const c=today().c;
   c[id]=!c[id];
+  if(today().v?.workout_auto_checks)delete today().v.workout_auto_checks[id];
   await saveDay(todayStr);
   renderKPIs();renderAlerts();renderQuickVitals();renderTodayDashboard();renderRoutine();
 }
@@ -2901,15 +3349,22 @@ function renderRec(){
   const v=(DB[recDateStr]&&DB[recDateStr].v)||{};
   VITAL_FIELDS.forEach(k=>{
     const el=document.getElementById('r-'+k);
-    if(el)el.value=v[k]!=null?v[k]:(k==='sbp_am'?v.sbp:k==='dbp_am'?v.dbp:k==='pulse_am'?v.pulse:'')||'';
+    if(el)el.value=v[k]??(k==='sbp_am'?v.sbp:k==='dbp_am'?v.dbp:k==='pulse_am'?v.pulse:'')??'';
   });
+  VITAL_TEXT_FIELDS.forEach(k=>{
+    const el=document.getElementById('r-'+k);
+    if(el)el.value=v[k]||'';
+  });
+  renderBodyCompositionAdvice(v);
+  updateVitalInputStatus();
   const hbMin=document.getElementById('r-hb_min');
   const hbMax=document.getElementById('r-hb_max');
   if(hbMin&&!hbMin.value)hbMin.value=LAB_RANGES.hb.min;
   if(hbMax&&!hbMax.value)hbMax.value=LAB_RANGES.hb.max;
   renderMealLog(v.meals||{});
+  recordCaptureBaseline();
 }
-function recDay(d){const dt=new Date(recDateStr);dt.setDate(dt.getDate()+d);recDateStr=fmtD(dt);renderRec()}
+async function recDay(d){if(!(await persistBeforeNavigation()))return;const dt=new Date(recDateStr);dt.setDate(dt.getDate()+d);recDateStr=fmtD(dt);renderRec()}
 
 function renderMealLog(meals={}){
   MEAL_TEXT_FIELDS.forEach(k=>{
@@ -3093,6 +3548,98 @@ function applyMealAnalysis(meal,slot='auto'){
   }
 }
 
+
+function setBodyCompositionImagePreview(src){
+  const hidden=document.getElementById('bodycomp-image-data');
+  const preview=document.getElementById('bodycomp-image-preview');
+  if(hidden)hidden.value=src||'';
+  if(!preview)return;
+  preview.innerHTML=src?`
+    <img src="${escapeAttr(src)}" alt="体組成スクショ" onclick="openMedicationImage('${escapeAttr(src)}','体組成スクショ')">
+    <button type="button" class="med-mini-btn" onclick="clearBodyCompositionImage()">削除</button>
+  `:'';
+}
+
+async function readBodyCompositionImage(event){
+  const file=event.target.files?.[0];
+  const msg=document.getElementById('bodycomp-analysis-msg');
+  if(!file)return;
+  try{
+    if(msg)msg.textContent='保存済みの体組成スクショを読み込んでいます...';
+    const src=await resizeMedicationImage(file);
+    setBodyCompositionImagePreview(src);
+    if(msg)msg.textContent='保存済みスクショを読み込みました。「スクショから数値を自動入力」を押してください。';
+  }catch(e){
+    if(msg)msg.textContent='画像を読み込めませんでした: '+(e.message||'');
+  }
+}
+
+function clearBodyCompositionImage(){
+  const file=document.getElementById('bodycomp-image-file');
+  if(file)file.value='';
+  setBodyCompositionImagePreview('');
+  const msg=document.getElementById('bodycomp-analysis-msg');
+  if(msg)msg.textContent='';
+}
+
+function setBodyValue(key,value){
+  if(value==null || value==='')return;
+  const el=document.getElementById('r-'+key);
+  if(!el)return;
+  document.querySelectorAll('[data-vital="'+key+'"]').forEach(input=>input.value=String(value));
+}
+
+function applyBodyCompositionAnalysis(result){
+  const values=result.values||result||{};
+  [
+    'wt','bmi','bf','skeletal_muscle','vis','asm_index','waist_ratio','waist',
+    'body_frame','body_shape','bmr','body_water','bone_mineral','protein',
+    'lean_mass','body_age','pulse_am'
+  ].forEach(k=>setBodyValue(k,values[k]));
+  const current={};
+  VITAL_FIELDS.forEach(k=>{
+    const el=document.getElementById('r-'+k);
+    if(el&&el.value!=='')current[k]=parseFloat(el.value);
+  });
+  VITAL_TEXT_FIELDS.forEach(k=>{
+    const el=document.getElementById('r-'+k);
+    if(el&&el.value.trim())current[k]=el.value.trim();
+  });
+  renderBodyCompositionAdvice(current);
+  updateVitalInputStatus();
+  const msg=document.getElementById('bodycomp-analysis-msg');
+  if(msg){
+    const confidence=result.confidence!=null?` / 読取信頼度 ${Math.round(result.confidence*100)}%`:'';
+    msg.textContent=`スクショから数値を反映しました${confidence}。確認してから保存してください。`;
+  }
+}
+
+async function analyzeBodyCompositionImage(){
+  const image=document.getElementById('bodycomp-image-data')?.value||'';
+  const msg=document.getElementById('bodycomp-analysis-msg');
+  const btn=[...document.querySelectorAll('button')].find(b=>b.getAttribute('onclick')==='analyzeBodyCompositionImage()');
+  if(!image){if(msg)msg.textContent='先に保存済みの体組成スクショ画像を選んでください。';return}
+  try{
+    if(btn)btn.disabled=true;
+    if(msg)msg.textContent='Googleで体組成スクショを解析しています...';
+    const res=await fetch('/api/body/analyze',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({image})
+    });
+    const data=await readApiJson(res);
+    if(!res.ok)throw new Error(data.error||('HTTP '+res.status));
+    applyBodyCompositionAnalysis(data.body||{});
+    await persistRecordForm();
+    if(msg)msg.textContent=(msg.textContent||'反映しました')+' 自動保存しました。';
+  }catch(e){
+    if(msg)msg.textContent='体組成スクショを解析できませんでした: '+(e.message||'');
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+
+
 function mealSlotLabel(slot){
   return {breakfast:'朝食',lunch:'昼食',dinner:'夕食',snack:'間食・夜食',drink:'飲み物・飲酒',supplements:'サプリ',note:'メモ',daily_total:'1日トータル'}[slot]||slot;
 }
@@ -3145,22 +3692,50 @@ async function analyzeMealSlot(slot){
 async function persistRecordForm(){
   if(!DB[recDateStr])DB[recDateStr]={c:{},v:{}};
   const v={...(DB[recDateStr].v||{})};
-  VITAL_FIELDS.forEach(k=>{
-    const el=document.getElementById('r-'+k);
-    if(el&&el.value!=='')v[k]=parseFloat(el.value);
-  });
+  for(const k of [...VITAL_FIELDS,...VITAL_TEXT_FIELDS]){
+    const el=document.getElementById('r-'+k);if(!el)continue;
+    const text=el.value.trim();if(recordBaseline.date===recDateStr&&text===recordBaseline.values[k])continue;
+    if(text===''){delete v[k];if(k==='sbp_am')delete v.sbp;if(k==='dbp_am')delete v.dbp;if(k==='pulse_am')delete v.pulse;}
+    else if(VITAL_TEXT_FIELDS.includes(k))v[k]=text;
+    else {const n=Number(text);if(!Number.isFinite(n))throw Error('数値を確認してください：'+k);v[k]=n;}
+  }
   const meals=readMealLog();
-  if(Object.keys(meals).length)v.meals=meals;
-  else delete v.meals;
+  if(recordBaseline.date!==recDateStr||JSON.stringify(meals)!==recordBaseline.meals){if(Object.keys(meals).length)v.meals=meals;else delete v.meals;}
   DB[recDateStr].v=v;
+  recordCaptureBaseline();
   await saveDay(recDateStr);
+}
+
+
+function renderBodyCompositionAdvice(v=(today()&&today().v)||{}){
+  const el=document.getElementById('body-composition-advice');
+  if(!el)return;
+  const notes=[];
+  const num=(k)=>typeof v[k]==='number'&&!Number.isNaN(v[k])?v[k]:null;
+  const bmi=num('bmi'), bf=num('bf'), vis=num('vis'), waist=num('waist'), waistRatio=num('waist_ratio'), water=num('body_water');
+  const muscle=num('skeletal_muscle'), asm=num('asm_index'), lean=num('lean_mass'), bmr=num('bmr');
+  const protein=num('protein'), bodyAge=num('body_age'), pulse=num('pulse_am')??num('pulse');
+  if(bmi!=null && bmi>=25)notes.push('BMIが25以上です。まずは体重を急に落とすより、夜の主食追加なし・夕食腹八分目・食後10分歩きを優先します。');
+  if(vis!=null && vis>9.5)notes.push('内臓脂肪は9.5以下を当面目標にします。昼の主食を大盛りにしない、夕方〜夕食後10分歩く、アルコールなしの日を増やすのが主軸です。');
+  if(bf!=null && bf>(GOALS.bf||25))notes.push('体脂肪率が目標より高めです。揚げ物ゼロ、清涼飲料水ゼロ、間食なしを今日の食事側ノルマとして優先します。');
+  if(waistRatio!=null && waistRatio>=0.90)notes.push('推定ウェスト/WHRが高めです。内臓脂肪対策として、昼の主食を大盛りにしない、夕方〜夕食後10分歩く、夜の主食・甘い物追加なしを優先します。');
+  if(waist!=null && waist>(GOALS.waist||90))notes.push('腹囲が目標より高めです。体重より腹囲を3か月で3cm落とす目線で、夜の余剰カロリーを減らします。');
+  if((asm!=null && asm<7.0) || (muscle!=null && lean!=null && muscle/Math.max(lean,1)<0.42))notes.push('筋肉側が弱めです。減量だけに寄せず、スクワット20回・膝付き腕立て15回・朝食たんぱく質1品を守ります。');
+  if(water!=null && water<50)notes.push('体内水分率が低めです。水分10回チェックのうち、午前中3回と午後2回を落とさないようにします。');
+  if(protein!=null && protein<16)notes.push('タンパク質が低めです。朝食か昼食で卵・納豆・魚・鶏肉・ヨーグルトから1品を追加します。');
+  if(bmr!=null && lean!=null)notes.push(`基礎代謝 ${bmr}kcal、除脂肪体重 ${lean}kgです。落とすべきは脂肪で、筋肉と除脂肪体重は維持します。`);
+  if(bodyAge!=null && bodyAge>51)notes.push('体年齢が実年齢より高めなら、歩数・筋トレ・睡眠のどれか1つを今日の最優先にします。');
+  if(pulse!=null && pulse>=80)notes.push('朝の心拍数が高めです。寝不足、カフェイン、脱水、疲労を疑い、今日は無理な運動より水分と睡眠を優先します。');
+  if(!notes.length)notes.push('体組成の入力が少ないか、目立つ悪化サインはありません。今日は水分・歩数・夕食軽めの基本ノルマを淡々とこなします。');
+  el.innerHTML=`<strong>体組成から見た今日の改善ポイント</strong><ul>${notes.slice(0,5).map(n=>`<li>${n}</li>`).join('')}</ul>`;
 }
 
 async function saveRec(){
   await persistRecordForm();
   const msg=document.getElementById('save-msg');
-  msg.textContent='✅ 保存しました';
+  msg.textContent=getPending().some(p=>p.date===recDateStr)?'端末に保存しました（サーバー未同期）':'✅ 保存し、トレンドへ反映しました';
   setTimeout(()=>msg.textContent='',2500);
+  renderBodyCompositionAdvice(DB[recDateStr]?.v||{});
   if(recDateStr===todayStr){renderQuickVitals();renderKPIs();renderTodayDashboard()}
 }
 
@@ -3228,12 +3803,11 @@ function renderAnalysis(){
 
   // Count average miss rate for last 14 days
   const last14=[];
-  const ref=new Date();
+  const ref=new Date(todayStr+'T12:00:00');
   for(let i=13;i>=0;i--){const d=new Date(ref);d.setDate(d.getDate()-i);last14.push(fmtD(d))}
   const missRate={};
   ROUTINES.forEach(r=>{
-    const misses=last14.filter(d=>!(DB[d]&&DB[d].c&&DB[d].c[r.id])).length;
-    missRate[r.id]=misses/14;
+    missRate[r.id]=routineMissRate(r,last14);
   });
 
   checks.forEach(({key,label,goal,unit,color,causes,direction='high'})=>{
@@ -3445,7 +4019,7 @@ function coachLocalHints(){
   const avgSteps=avgRecent('steps',recent);
   const avgSleep=avgRecent('slp',recent);
   const misses=ROUTINES.map(r=>{
-    const miss=recent.filter(d=>!(DB[d]?.c||{})[r.id]).length / Math.max(1,recent.length);
+    const miss=routineMissRate(r,recent);
     return {...r,miss};
   }).sort((a,b)=>b.miss-a.miss);
 
@@ -3471,7 +4045,7 @@ function coachLocalHints(){
 
 function recentDays(n){
   const out=[];
-  const ref=new Date();
+  const ref=new Date(todayStr+'T12:00:00');
   for(let i=n-1;i>=0;i--){const d=new Date(ref);d.setDate(d.getDate()-i);out.push(fmtD(d))}
   return out;
 }
@@ -3504,11 +4078,6 @@ function compactCoachContextForRequest(value,depth=0){
 function buildCoachContext(){
   const days=recentDays(30);
   const todayChecks=(today()&&today().c)||{};
-  const ergometerDates=getCurrentWeekDates().filter(date=>!!DB[date]?.c?.ergometer_15);
-  const careerWeekDates=getCurrentWeekDates().filter(careerDayComplete);
-  const careerTasks=getCareerStudyTasks();
-  const careerDone=careerTasks.filter(task=>todayChecks[task.id]).map(task=>task.label);
-  const careerMissed=careerTasks.filter(task=>!todayChecks[task.id]).map(task=>task.label);
   const officeDone=OFFICE_PLAN.filter(r=>todayChecks[r.id]).map(r=>r.label);
   const officeMissed=OFFICE_PLAN.filter(r=>!todayChecks[r.id]).map(r=>({label:r.label,time:r.time,target:r.target,tags:r.tags}));
   const meds=getMeds().filter(m=>m.active!==false);
@@ -3519,12 +4088,13 @@ function buildCoachContext(){
   const records=days.map(date=>({date, checks:DB[date]?.c||{}, vitals:DB[date]?.v||{}}))
     .filter(r=>Object.keys(r.checks).length||Object.keys(r.vitals).length);
   const missedTop=ROUTINES.map(r=>{
-    const miss=days.filter(d=>!(DB[d]?.c||{})[r.id]).length / days.length;
+    const miss=routineMissRate(r,days);
     return {id:r.id,label:r.label,tags:r.tags,missRate:+miss.toFixed(2)};
   }).sort((a,b)=>b.missRate-a.missRate).slice(0,8);
 
   return {
     consultDate: getCoachTargetDate(),
+    workoutRecords: workoutCoachContext(),
     goals: GOALS,
     latest: {
       wt:getLatestVal('wt'), sbp:getLatestVal('sbp'), ldl:getLatestVal('ldl'),
@@ -3534,25 +4104,12 @@ function buildCoachContext(){
       skeletal_muscle:getLatestVal('skeletal_muscle'), asm_index:getLatestVal('asm_index'), lean_mass:getLatestVal('lean_mass'), body_water:getLatestVal('body_water')
     },
     todayVitals: DB[todayStr]?.v || {},
+    rowingPlan: {today:rowingDay(),week:rowingWeekSummary(),guidance:'高強度の可否・心拍は主治医確認。複数回の追い込みを促さず、休養・中止を未達として責めない。心拍からBDNFや安全性を判定しない。'},
     todayMeals: DB[todayStr]?.v?.meals || {},
     officeWorkPlan: {
       done: officeDone,
       missed: officeMissed,
       completion: OFFICE_PLAN.length?Math.round(officeDone.length/OFFICE_PLAN.length*100):0
-    },
-    ergometerWeek: {
-      target: ERGOMETER_WEEK_TARGET,
-      done: ergometerDates.length,
-      doneDates: ergometerDates
-    },
-    secondCareerStudy: {
-      goal:'2027年に測量士補を取得し、その後、土地家屋調査士を目指す',
-      currentStage:getCareerStudyStage(),
-      dailyMinutes:60,
-      lectureProgress:getCareerProgress(),
-      todayDone:careerDone,
-      todayMissed:careerMissed,
-      completeDaysThisWeek:careerWeekDates.length
     },
     medicationPlan: {
       medicines: meds.map(m=>({name:m.name,category:MED_CATS[m.category]?.label||'その他',time:medTimeLabel(m),note:m.note||'',period:getMedPeriodText(m),activeToday:isMedActiveOn(m,todayStr)})),
@@ -3569,8 +4126,8 @@ function buildCoachContext(){
       date:r.date,
       vitals:r.vitals,
       meals:r.vitals?.meals || {},
-      doneCount:Object.values(r.checks||{}).filter(Boolean).length,
-      missedCount:ROUTINES.length-Object.values(r.checks||{}).filter(Boolean).length
+      doneCount:routinesOnDate(r.date).filter(item=>r.checks[item.id]).length,
+      missedCount:routinesOnDate(r.date).filter(item=>!r.checks[item.id]).length
     }))
   };
 }
@@ -3745,6 +4302,7 @@ function classifyCoachLog(log){
     ['尿酸',/尿酸|痛風|水分|飲酒|アルコール|ビール/],
     ['HbA1c',/hba1c|血糖|糖質|間食|甘い|食後/],
     ['血圧',/血圧|塩分|減塩|睡眠|脈拍/],
+    ['内臓脂肪',/内臓脂肪|腹囲|体脂肪|bmi|ウエスト|夜食|主食/],
     ['体重',/体重|腹囲|体脂肪|内臓脂肪|bmi|ウエスト/],
     ['睡眠',/睡眠|寝不足|眠|疲れ|回復/],
     ['外食',/外食|飲み会|コンビニ|弁当|観戦|ラーメン/],
@@ -3897,25 +4455,60 @@ function mkChart(id,type,labels,datasets,opts={}){
   killChart(id);
   const ctx=document.getElementById(id);
   if(!ctx)return;
-  charts[id]=new Chart(ctx,{type,data:{labels,datasets},options:{
+  const defaultOpts={
     responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
-    scales:{x:{ticks:{color:'#9e9188',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},
-            y:{ticks:{color:'#9e9188',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}},
-    ...opts
-  }});
+    interaction:{mode:'index',intersect:false},
+    plugins:{
+      legend:{display:true,position:'bottom',labels:{color:'#4f453b',boxWidth:10,boxHeight:10,font:{size:11}}},
+      tooltip:{
+        backgroundColor:'rgba(26,20,16,0.92)',
+        titleColor:'#fff',
+        bodyColor:'#fff',
+        padding:10,
+        callbacks:{
+          label:(ctx)=>{
+            const unit=ctx.dataset.unit||'';
+            const label=ctx.dataset.label||'';
+            const value=ctx.parsed.y;
+            return value==null?label:`${label}: ${value}${unit}`;
+          }
+        }
+      }
+    },
+    scales:{
+      x:{ticks:{color:'#74685d',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},
+      y:{ticks:{color:'#74685d',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'},title:{display:false,color:'#4f453b',font:{size:11}}}
+    },
+  };
+  charts[id]=new Chart(ctx,{type,data:{labels,datasets},options:{...defaultOpts,...opts}});
 }
+
+function lastRecordedValue(days,key){
+  for(let i=days.length-1;i>=0;i--){
+    const val=vitalValue(DB[days[i]]?.v,key);
+    if(val!=null)return {date:days[i],value:val};
+  }
+  return null;
+}
+function latestChips(days,items){
+  return items.map(item=>{
+    const last=lastRecordedValue(days,item.key);
+    return last?`<span>${item.label}: <strong>${last.value}${item.unit||''}</strong> <small>${fmtShort(last.date)}</small></span>`:'';
+  }).filter(Boolean).join('');
+}
+
 function renderTrends(){
   const days=[];
-  const ref=new Date();
+  const ref=new Date(todayStr+'T12:00:00');
   for(let i=29;i>=0;i--){const d=new Date(ref);d.setDate(d.getDate()-i);days.push(fmtD(d))}
   const getVals=(key)=>days.map(d=>vitalValue(DB[d]?.v,key));
   const metricDays=(keys)=>Object.keys(DB).filter(d=>keys.some(k=>vitalValue(DB[d]?.v,k)!=null)).sort();
   const compactLabel=(s)=>s.slice(2,4)+'/'+fmtShort(s);
 
+  resetTrendCharts();
   const wtDays=metricDays(['wt']);
-  const wtLabels=wtDays.length>30?wtDays.map(compactLabel):days.map(fmtShort);
-  const wtVals=wtDays.length>30?wtDays.map(d=>DB[d]?.v?.wt??null):getVals('wt');
+  const wtLabels=wtDays.length?wtDays.map(compactLabel):days.map(fmtShort);
+  const wtVals=wtDays.length?wtDays.map(d=>DB[d]?.v?.wt??null):getVals('wt');
   const hasWt=wtVals.some(v=>v!=null);
   if(hasWt){
     mkChart('chart-wt','line',wtLabels,[
@@ -3928,10 +4521,10 @@ function renderTrends(){
   }
 
   const bpDays=metricDays(['sbp','dbp','sbp_am','dbp_am','sbp_pm','dbp_pm']);
-  const bpLabels=bpDays.length>30?bpDays.map(compactLabel):days.map(fmtShort);
-  const bpVals=bpDays.length>30?bpDays.map(d=>vitalValue(DB[d]?.v,'sbp')):getVals('sbp');
-  const bpAmVals=bpDays.length>30?bpDays.map(d=>DB[d]?.v?.sbp_am??null):days.map(d=>DB[d]?.v?.sbp_am??null);
-  const bpPmVals=bpDays.length>30?bpDays.map(d=>DB[d]?.v?.sbp_pm??null):days.map(d=>DB[d]?.v?.sbp_pm??null);
+  const bpLabels=bpDays.length?bpDays.map(compactLabel):days.map(fmtShort);
+  const bpVals=bpDays.length?bpDays.map(d=>vitalValue(DB[d]?.v,'sbp')):getVals('sbp');
+  const bpAmVals=bpDays.length?bpDays.map(d=>DB[d]?.v?.sbp_am??null):days.map(d=>DB[d]?.v?.sbp_am??null);
+  const bpPmVals=bpDays.length?bpDays.map(d=>DB[d]?.v?.sbp_pm??null):days.map(d=>DB[d]?.v?.sbp_pm??null);
   if(bpVals.some(v=>v!=null)||bpAmVals.some(v=>v!=null)||bpPmVals.some(v=>v!=null)){
     mkChart('chart-bp','line',bpLabels,[
       {label:'最高血圧（代表）',data:bpVals,borderColor:'#2563a8',backgroundColor:'rgba(37,99,168,0.06)',tension:0.3,spanGaps:true,pointRadius:3,pointBackgroundColor:'#2563a8'},
@@ -3944,70 +4537,190 @@ function renderTrends(){
     if(b){b.textContent=last?`${last}mmHg`:'—';b.className='chart-badge '+(last>140?'danger':last>130?'warn':'ok')}
   }
 
-  const stVals=getVals('steps');
+  const stepDays=metricDays(['steps']);const stVals=stepDays.map(d=>vitalValue(DB[d]?.v,'steps'));
   if(stVals.some(v=>v!=null)){
-    mkChart('chart-steps','bar',days.map(fmtShort),[
+    mkChart('chart-steps','bar',stepDays.map(compactLabel),[
       {label:'歩数',data:stVals,backgroundColor:stVals.map(v=>v==null?'transparent':v>=(GOALS.steps||10000)?'rgba(42,122,75,0.7)':'rgba(192,57,43,0.5)'),borderRadius:3},
     ]);
     const avg=stVals.filter(v=>v!=null);
     const avgVal=avg.length?Math.round(avg.reduce((a,b)=>a+b,0)/avg.length):null;
     const b=document.getElementById('steps-badge');
-    if(b){b.textContent=avgVal?`平均${(avgVal/1000).toFixed(1)}k`:'—';b.className='chart-badge '+(avgVal>=(GOALS.steps||10000)?'ok':'warn')}
+    if(b){b.textContent=avgVal!=null?`平均${(avgVal/1000).toFixed(1)}k`:'—';b.className='chart-badge '+(avgVal>=(GOALS.steps||10000)?'ok':'warn')}
   }
 
-  const slpVals=getVals('slp');
+  const sleepDays=metricDays(['slp']);const slpVals=sleepDays.map(d=>vitalValue(DB[d]?.v,'slp'));
   if(slpVals.some(v=>v!=null)){
-    mkChart('chart-slp','line',days.map(fmtShort),[
+    mkChart('chart-slp','line',sleepDays.map(compactLabel),[
       {label:'睡眠',data:slpVals,borderColor:'#7c5cbf',backgroundColor:'rgba(124,92,191,0.06)',tension:0.3,spanGaps:true,pointRadius:3,pointBackgroundColor:'#7c5cbf'},
-      {label:'目標',data:days.map(()=>7),borderColor:'rgba(0,0,0,0.15)',borderDash:[4,4],pointRadius:0,spanGaps:true},
+      {label:'目標',data:sleepDays.map(()=>7),borderColor:'rgba(0,0,0,0.15)',borderDash:[4,4],pointRadius:0,spanGaps:true},
     ]);
     const avg=slpVals.filter(v=>v!=null);
     const avgVal=avg.length?+(avg.reduce((a,b)=>a+b,0)/avg.length).toFixed(1):null;
     const b=document.getElementById('slp-badge');
-    if(b){b.textContent=avgVal?`平均${avgVal}h`:'—';b.className='chart-badge '+(avgVal>=7?'ok':avgVal>=6?'warn':'danger')}
+    if(b){b.textContent=avgVal!=null?`平均${avgVal}h`:'—';b.className='chart-badge '+(avgVal>=7?'ok':avgVal>=6?'warn':'danger')}
   }
 
   // Blood chart (only days with blood data)
-  const bloodDays=Object.keys(DB).filter(d=>DB[d].v&&(DB[d].v.ldl||DB[d].v.ua||DB[d].v.hba1c)).sort();
-  if(bloodDays.length>0){
-    mkChart('chart-blood','line',bloodDays.map(compactLabel),[
-      {label:'LDL',data:bloodDays.map(d=>DB[d].v.ldl??null),borderColor:'#c96a2a',tension:0.3,spanGaps:true,pointRadius:4,yAxisID:'y'},
-      {label:'尿酸値×10',data:bloodDays.map(d=>DB[d].v.ua?DB[d].v.ua*10:null),borderColor:'#b07820',tension:0.3,spanGaps:true,pointRadius:4,yAxisID:'y'},
-      {label:'HbA1c×10',data:bloodDays.map(d=>DB[d].v.hba1c?DB[d].v.hba1c*10:null),borderColor:'#c0392b',tension:0.3,spanGaps:true,pointRadius:4,yAxisID:'y'},
-    ]);
-  }
 
-  const redBloodDays=Object.keys(DB).filter(d=>DB[d].v&&(DB[d].v.ht!=null||DB[d].v.hb!=null)).sort();
-  if(redBloodDays.length>0){
-    killChart('chart-redblood');
-    const ctx=document.getElementById('chart-redblood');
-    if(ctx)charts['chart-redblood']=new Chart(ctx,{
-      type:'line',
-      data:{
-        labels:redBloodDays.map(compactLabel),
-        datasets:[
-          {label:'Ht (%)',data:redBloodDays.map(d=>DB[d].v.ht??null),borderColor:'#5c4e91',backgroundColor:'transparent',tension:0.3,spanGaps:true,pointRadius:4,yAxisID:'yHt'},
-          {label:'Hb (g/dL)',data:redBloodDays.map(d=>DB[d].v.hb??null),borderColor:'#983b59',backgroundColor:'transparent',tension:0.3,spanGaps:true,pointRadius:4,yAxisID:'yHb'},
-        ]
-      },
-      options:{
-        responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:true,labels:{color:'#6b5f52',boxWidth:12,font:{size:11}}}},
-        scales:{
-          x:{ticks:{color:'#9e9188',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},
-          yHt:{type:'linear',position:'left',ticks:{color:'#5c4e91',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'},title:{display:true,text:'Ht (%)',color:'#5c4e91'}},
-          yHb:{type:'linear',position:'right',ticks:{color:'#983b59',font:{size:10}},grid:{drawOnChartArea:false},title:{display:true,text:'Hb (g/dL)',color:'#983b59'}}
-        }
-      }
+  const firstRecordedValue=(key)=>{
+    const ds=Object.keys(DB).filter(d=>vitalValue(DB[d]?.v,key)!=null).sort();
+    return ds.length?vitalValue(DB[ds[0]]?.v,key):null;
+  };
+  const weeklyDefs=[
+    {key:'bf',label:'体脂肪率',unit:'%',color:'#c96a2a',target:()=>GOALS.bf??25,refLabel:'目標',lowerBetter:true},
+    {key:'vis',label:'内臓脂肪レベル',unit:'',color:'#b07820',target:()=>9.5,refLabel:'3か月目標',lowerBetter:true},
+    {key:'waist',label:'腹囲',unit:'cm',color:'#2a7a4b',target:()=>GOALS.waist??90,refLabel:'目標',lowerBetter:true},
+    {key:'bmr',label:'基礎代謝',unit:'kcal',color:'#2563a8',target:()=>firstRecordedValue('bmr'),refLabel:'初回値',lowerBetter:false},
+    {key:'skeletal_muscle',label:'骨格筋量',unit:'kg',color:'#2a7a4b',target:()=>firstRecordedValue('skeletal_muscle'),refLabel:'初回値',lowerBetter:false},
+    {key:'asm_index',label:'四肢骨格筋指数',unit:'kg/㎡',color:'#7c5cbf',target:()=>7.0,refLabel:'低下注意',lowerBetter:false},
+    {key:'lean_mass',label:'除脂肪体重',unit:'kg',color:'#2563a8',target:()=>firstRecordedValue('lean_mass'),refLabel:'初回値',lowerBetter:false},
+    {key:'body_water',label:'体内水分量',unit:'%',color:'#287c87',target:()=>50,refLabel:'下限目安',lowerBetter:false},
+  ];
+  weeklyDefs.forEach(def=>{
+    const ds=metricDays([def.key]);
+    if(!ds.length)return;
+    const labels=ds.map(compactLabel);
+    const vals=ds.map(d=>vitalValue(DB[d]?.v,def.key));
+    const target=def.target();
+    const datasets=[{
+      label:def.label,
+      data:vals,
+      borderColor:def.color,
+      backgroundColor:'transparent',
+      tension:0.3,
+      spanGaps:true,
+      pointRadius:4,
+      pointHoverRadius:6,
+      unit:def.unit,
+    }];
+    if(target!=null){
+      datasets.push({
+        label:`${def.refLabel} ${target}${def.unit}`,
+        data:vals.map(()=>target),
+        borderColor:'rgba(26,20,16,0.35)',
+        borderDash:[6,4],
+        pointRadius:0,
+        tension:0,
+        spanGaps:true,
+        unit:def.unit,
+      });
+    }
+    mkChart(`chart-${def.key}`,'line',labels,datasets,{
+      plugins:{legend:{display:true,position:'bottom'}},
+      scales:{y:{title:{display:true,text:`${def.label}${def.unit?` (${def.unit})`:''}`}}}
     });
-  }
+    const latest=lastRecordedValue(ds,def.key);
+    const badge=document.getElementById(`${def.key}-badge`);
+    if(badge&&latest){
+      let cls='ok';
+      if(target!=null){
+        const bad=def.lowerBetter ? latest.value>target : latest.value<target;
+        cls=bad?'warn':'ok';
+      }
+      badge.textContent=`最新 ${latest.value}${def.unit}`;
+      badge.className='chart-badge '+cls;
+    }
+    const latestEl=document.getElementById(`${def.key}-latest`);
+    if(latestEl){
+      const targetText=target!=null?` / ${def.refLabel} ${target}${def.unit}`:'';
+      latestEl.innerHTML=latest?`<span>${def.label}: <strong>${latest.value}${def.unit}</strong> <small>${fmtShort(latest.date)}</small>${targetText}</span>`:'';
+    }
+  });
+
+  const lineRef=(labels,value,label,unit,color='rgba(26,20,16,0.38)')=>{
+    if(value==null || Number.isNaN(Number(value)))return null;
+    return {
+      label:`${label} ${value}${unit||''}`,
+      data:labels.map(()=>Number(value)),
+      borderColor:color,
+      backgroundColor:'transparent',
+      borderDash:[6,4],
+      pointRadius:0,
+      pointHoverRadius:0,
+      tension:0,
+      spanGaps:true,
+      unit
+    };
+  };
+
+  const labRangeRefs=(labels,key,unit)=>{
+    const min=getLatestLabBound(key,'min');
+    const max=getLatestLabBound(key,'max');
+    return [
+      lineRef(labels,min,'基準下限',unit,'rgba(42,122,75,0.45)'),
+      lineRef(labels,max,'基準上限',unit,'rgba(176,120,32,0.45)')
+    ].filter(Boolean);
+  };
+
+  const labJudge=(value,def)=>{
+    if(value==null)return {ok:null,text:'未記録'};
+    if(def.range){
+      const min=getLatestLabBound(def.key,'min');
+      const max=getLatestLabBound(def.key,'max');
+      if(min!=null && value<min)return {ok:false,text:'基準下限未満'};
+      if(max!=null && value>max)return {ok:false,text:'基準上限超え'};
+      if(min!=null || max!=null)return {ok:true,text:'基準範囲内'};
+    }
+    const target=def.target?def.target():null;
+    if(target==null)return {ok:null,text:'記録あり'};
+    if(def.higherBetter){
+      return value>=target?{ok:true,text:'目安クリア'}:{ok:false,text:'目安未満'};
+    }
+    return value<=target?{ok:true,text:'目標内'}:{ok:false,text:'目標超え'};
+  };
+
+  const renderLabMetric=(def)=>{
+    const days=metricDays([def.key]);
+    if(!days.length)return;
+    const labels=days.map(compactLabel);
+    const values=days.map(d=>vitalValue(DB[d]?.v,def.key));
+    const refs=def.refs?def.refs(labels):[];
+    mkChart(`chart-${def.key}`,'line',labels,[
+      {label:def.label,data:values,borderColor:def.color,backgroundColor:'transparent',tension:0.3,spanGaps:true,pointRadius:4,pointHoverRadius:6,unit:def.unit},
+      ...refs
+    ],{
+      plugins:{legend:{display:true,position:'bottom'}},
+      scales:{y:{title:{display:true,text:`${def.label}${def.unit?` (${def.unit})`:''}`}}}
+    });
+    const latest=lastRecordedValue(days,def.key);
+    const badge=document.getElementById(`${def.key}-badge`);
+    const latestEl=document.getElementById(`${def.key}-latest`);
+    if(latest){
+      const judge=labJudge(latest.value,def);
+      if(badge){
+        badge.textContent=judge.text;
+        badge.className=`pill ${judge.ok===false?'warn':judge.ok===true?'ok':''}`;
+      }
+      if(latestEl){
+        const targetText=def.range
+          ? (()=>{const min=getLatestLabBound(def.key,'min');const max=getLatestLabBound(def.key,'max');return (min!=null||max!=null)?`基準 ${min??'-'}〜${max??'-'}${def.unit}`:'基準範囲未入力';})()
+          : (def.target?`${def.higherBetter?'目安':'目標'} ${def.target()}${def.unit}`:'');
+        latestEl.textContent=`最新 ${fmtJP(latest.date)}: ${latest.value}${def.unit}${targetText?` / ${targetText}`:''}`;
+      }
+    }
+  };
+
+  const labDefs=[
+    {key:'ldl',label:'LDL',unit:'mg/dL',color:'#c96a2a',target:()=>GOALS.ldl??119},
+    {key:'ua',label:'尿酸値',unit:'mg/dL',color:'#b07820',target:()=>GOALS.ua??7.0},
+    {key:'hba1c',label:'HbA1c',unit:'%',color:'#c0392b',target:()=>GOALS.hba1c??5.5},
+    {key:'fg',label:'空腹時血糖',unit:'mg/dL',color:'#2563a8',target:()=>100},
+    {key:'tg',label:'中性脂肪',unit:'mg/dL',color:'#7c5cbf',target:()=>150},
+    {key:'hdl',label:'HDL',unit:'mg/dL',color:'#2a7a4b',target:()=>40,higherBetter:true},
+    {key:'ht',label:'Ht',unit:'%',color:'#5c4e91',range:true,refs:(labels)=>labRangeRefs(labels,'ht','%')},
+    {key:'hb',label:'Hb',unit:'g/dL',color:'#983b59',range:true,refs:(labels)=>labRangeRefs(labels,'hb','g/dL')}
+  ];
+  labDefs.forEach(renderLabMetric);
+  renderGoalProgress();
+  renderMetricExplorer();
 }
 
 // ========== HISTORY ==========
 function getDayScore(s){
   const c=(DB[s]&&DB[s].c)||{};
-  const done=ROUTINES.filter(r=>c[r.id]).length;
-  return ROUTINES.length>0?done/ROUTINES.length:0;
+  const routines=routinesOnDate(s);
+  const done=routines.filter(r=>c[r.id]).length;
+  return routines.length>0?done/routines.length:0;
 }
 function renderHistory(){
   const today2=new Date();
@@ -4133,10 +4846,21 @@ function initSidebar(){
 window.addEventListener('DOMContentLoaded',async ()=>{
   initSidebar();
   document.getElementById('today-label').textContent=fmtJP(todayStr);
-  await loadDB();
+  initRecordMirrors();await loadDB();
+  refreshLoadedForms();refreshVisibleTrends();
   renderKPIs();renderAlerts();renderQuickVitals();renderTodayDashboard();renderRoutine();
+  document.querySelectorAll('input[id^="r-"]').forEach(el=>{
+    el.addEventListener('input',updateVitalInputStatus);
+    el.addEventListener('change',updateVitalInputStatus);
+  });
   startOnlineRetry();
 });
 </script>
+<script src="/scale-ocr.js"></script>
+<script src="/sleep-ocr.js"></script>
+<script src="/workout-ocr.js"></script>
+<script src="/workouts.js"></script>
+<script src="/trend-integrity.js"></script>
+<script src="/checkup-plan.js"></script>
 </body>
 </html>
