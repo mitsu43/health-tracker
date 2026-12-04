@@ -8,6 +8,18 @@
 
   if (!panel || !rows || !input || !status) return;
 
+  const brainTraining = {
+    "id": "brain-training",
+    "period": "daily",
+    "title": "脳トレ10分：学んだことを思い出す",
+    "note": "資格の過去問や読書などに10分。最後に資料を閉じ、覚えていることを1つ、自分の言葉で説明するかメモする。"
+  };
+
+  function planItems(value) {
+    const items = value?.items ?? [];
+    return items.some(item => item.id === brainTraining.id) ? items : [...items, brainTraining];
+  }
+
   function parsePlan(value) {
     if (value?.version !== 1 || !Array.isArray(value.items) || !value.items.length || value.items.length > 30) {
       throw new Error('健診後のルーティーン用の計画ファイルを選んでください。');
@@ -52,7 +64,7 @@
       return;
     }
     for (const [period, heading] of Object.entries(periods)) {
-      const items = plan.items.filter(item => item.period === period);
+      const items = planItems(plan).filter(item => item.period === period);
       if (!items.length) continue;
       const group = document.createElement('fieldset');
       const legend = document.createElement('legend');
@@ -95,8 +107,9 @@
     try {
       if (file.size > 65536) throw new Error('64 KB 以下の計画ファイルを選んでください。');
       const next = parsePlan(JSON.parse(await file.text()));
-      const nextChecks = Object.fromEntries(next.items
-        .filter(item => plan?.items.some(previous => previous.id === item.id && previous.period === item.period))
+      const previousItems = planItems(plan);
+      const nextChecks = Object.fromEntries(planItems(next)
+        .filter(item => previousItems.some(previous => previous.id === item.id && previous.period === item.period))
         .map(item => [item.id, checks[item.id] ?? null]));
       localStorage.setItem(storageKey, JSON.stringify({ plan: next, checks: nextChecks }));
       plan = next;
