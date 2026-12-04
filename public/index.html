@@ -536,6 +536,18 @@ code,pre,.mono{font-family:'DM Mono',monospace}
   <div style="padding:0 32px 10px">
     <div class="progress" style="height:4px;margin-bottom:20px"><div class="progress-fill" id="main-prog" style="width:0%;background:var(--accent)"></div></div>
     <div id="ua-fat-plan-body"></div>
+    <details class="quick-details" id="checkup-plan">
+      <summary>健診後のルーティーン</summary>
+      <div class="quick-details-body">
+        <p class="quick-note">計画とチェック状況は、このブラウザに保存されます。</p>
+        <div id="checkup-plan-items"></div>
+        <div class="quick-actions">
+          <label for="checkup-plan-file">計画ファイル（JSON）を読み込む</label>
+          <input id="checkup-plan-file" type="file" accept=".json,application/json">
+        </div>
+        <p class="quick-note" id="checkup-plan-status" role="status"></p>
+      </div>
+    </details>
     <div id="alert-zone" style="margin-bottom:16px"></div>
     <div class="kpi-grid" id="kpi-row"></div>
     <details class="quick-details">
@@ -4849,5 +4861,6 @@ window.addEventListener('DOMContentLoaded',async ()=>{
 <script src="/workout-ocr.js"></script>
 <script src="/workouts.js"></script>
 <script src="/trend-integrity.js"></script>
+<script src="/checkup-plan.js"></script>
 </body>
 </html>
