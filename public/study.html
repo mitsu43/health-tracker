@@ -88,23 +88,22 @@ input[type=date]{min-height:42px}
 .catalog-groups{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .catalog-chip{border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 9px;font-size:11px;cursor:pointer;color:var(--text)}
 .catalog-chip.active{background:var(--green);border-color:var(--green);color:#fff}
-.linked-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.linked-layout{display:grid;gap:12px;margin-top:12px}
 .linked-panel{border:1px solid var(--line);border-radius:7px;background:#fbfcfb;padding:10px;min-width:0}
 .linked-panel h3{font-size:13px;margin:0 0 8px;color:var(--green)}
-.linked-viewer{aspect-ratio:16/10;border:1px solid var(--line);border-radius:7px;background:#eef1ee;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.linked-viewer iframe,.linked-viewer video{width:100%;height:100%;border:0;background:#000}
-.linked-list{margin-top:8px}
-.linked-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:12px;line-height:1.5}
+.linked-list{margin-top:4px}
+.linked-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--line);padding:9px 0;font-size:12px;line-height:1.5;align-items:start}
 .linked-row:first-child{border-top:none}
 .linked-row b{display:block;overflow-wrap:anywhere}
 .linked-row span{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.step-num{width:22px;height:22px;border-radius:999px;background:var(--green2);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
 .today-plan{display:grid;gap:8px;margin-top:10px}
 .today-plan-item{border:1px solid var(--line);border-radius:7px;background:#fff;padding:10px;font-size:12px;line-height:1.55}
 .today-plan-item b{display:block;font-size:13px;color:var(--text)}
 .today-plan-item span{display:block;color:var(--muted);margin-top:3px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:700;font-size:13px}
-@media(max-width:900px){.wrap{padding:14px}.grid,.phase-grid,.linked-layout{grid-template-columns:1fr}.top{padding:12px 14px}.viewer,.linked-viewer{aspect-ratio:4/3}}
+@media(max-width:900px){.wrap{padding:14px}.grid,.phase-grid,.linked-layout{grid-template-columns:1fr}.top{padding:12px 14px}.viewer{aspect-ratio:4/3}}
 @media(max-width:620px){.form-row,.week-grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.field{width:100%}}
 </style>
 </head>
@@ -130,7 +129,7 @@ summary{cursor:pointer;font-weight:700;font-size:13px}
         <div class="date-title">
           <div>
             <h2>今日の学習セット</h2>
-            <div class="sub">明後日開始のノルマに合わせて、見る動画と戻るPDFを自動で並べます。</div>
+            <div class="sub">PDFや動画は埋め込み表示せず、上から開いて機械的に進めます。</div>
           </div>
           <span class="badge blue" id="linked-study-badge">読込中</span>
         </div>
@@ -474,35 +473,55 @@ function renderLinkedStudySet(){
   const linked=todaysLinkedMaterials();
   const module=linked.module;
   badge.textContent=`${module.minutes}分`;
-  const pdf=linked.pdfs[0];
-  const video=linked.videos[0];
+  const firstPdf=linked.pdfs[0];
+  const firstVideo=linked.videos[0];
+  const steps=[
+    {title:'PDFを開く',detail:firstPdf?firstPdf.name:'対応PDFが見つかりません',item:firstPdf,type:'pdf'},
+    {title:'動画を1本見る',detail:firstVideo?firstVideo.name:'対応動画が見つかりません',item:firstVideo,type:'video'},
+    {title:'問題または手作業をする',detail:'過去問5問、または複素数・定規・書式を10分だけ触る',item:null,type:'work'},
+    {title:'分からない点を1つ記録',detail:'今日の過去問・弱点記録に1行だけ残す',item:null,type:'note'}
+  ];
   el.innerHTML=`
     <div class="today-plan">
       <div class="today-plan-item">
         <b>${escapeHTML(module.label)}</b>
         <span>${escapeHTML(module.goal)}</span>
-        <span>進め方: 先に過去問・要点を見て、分からない箇所だけPDFと動画に戻ります。動画は1本だけでも達成扱いにします。</span>
+        <span>進め方: 迷わず上から順番に押します。理解が浅くても、動画1本と記録1行で達成扱いにします。</span>
       </div>
     </div>
     <div class="linked-layout">
       <div class="linked-panel">
-        <h3>連動PDF</h3>
-        <div class="linked-viewer">${pdf?`<iframe src="${escapeHTML(pdf.fileUrl)}" loading="lazy"></iframe>`:'<div class="empty">対応PDFが見つかりません。</div>'}</div>
-        ${renderLinkedRows(linked.pdfs,'pdf')}
+        <h3>今日やる順番</h3>
+        <div class="linked-list">${steps.map((step,index)=>renderStudyStep(step,index)).join('')}</div>
       </div>
       <div class="linked-panel">
-        <h3>今日の動画</h3>
-        <div class="linked-viewer">${video?`<video controls preload="metadata" src="${escapeHTML(video.fileUrl)}"></video>`:'<div class="empty">対応動画が見つかりません。</div>'}</div>
-        ${renderLinkedRows(linked.videos,'video')}
+        <h3>予備教材</h3>
+        ${renderLinkedRows([...linked.pdfs.slice(1),...linked.videos.slice(1)],'extra')}
       </div>
     </div>`;
 }
+function renderStudyStep(step,index){
+  const item=step.item;
+  return `<div class="linked-row">
+    <span class="step-num">${index+1}</span>
+    <div>
+      <b>${escapeHTML(step.title)}</b>
+      <span>${escapeHTML(step.detail)}</span>
+      ${item?`<span>${escapeHTML(item.relativePath)}</span>`:''}
+    </div>
+    <div class="catalog-actions">
+      ${item?`<a class="btn primary" href="${escapeHTML(item.fileUrl)}" target="_blank" rel="noopener">開く</a>
+      <button class="btn" type="button" onclick="copyText('${encodeURIComponent(item.path)}','教材パスをコピーしました')">パス</button>`:''}
+    </div>
+  </div>`;
+}
 function renderLinkedRows(items,kind){
-  if(!items.length)return '<div class="sub" style="margin-top:8px">教材フォルダ連携の検索から手動で探してください。</div>';
+  if(!items.length)return '<div class="sub" style="margin-top:8px">予備教材はありません。今日やる順番だけ進めてください。</div>';
   return `<div class="linked-list">${items.map((item,index)=>`
     <div class="linked-row">
+      <span class="step-num">${index+1}</span>
       <div>
-        <b>${escapeHTML(index+1)}. ${escapeHTML(item.name)}</b>
+        <b>${escapeHTML(item.name)}</b>
         <span>${escapeHTML(item.relativePath)}</span>
       </div>
       <div class="catalog-actions">

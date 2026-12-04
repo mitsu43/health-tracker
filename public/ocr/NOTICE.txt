@@ -1,0 +1,5 @@
+Tesseract.js 6.0.1 — https://github.com/naptha/tesseract.js
+Tesseract.js-core 6.0.0 — https://github.com/naptha/tesseract.js-core
+English/Japanese traineddata — https://tessdata.projectnaptha.com/4.0.0/
+All assets are self-hosted. Image processing occurs in the browser.
+See LICENSE-tesseract.txt and LICENSE-core.txt (Apache License 2.0).
